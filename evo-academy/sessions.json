@@ -24,7 +24,16 @@
    "n": 1,
    "topic": "What Can I Control",
    "date": "2026-12-06",
-   "video": ""
+   "video": "",
+   "workbook": {
+    "label": "Pages 4–6",
+    "pdf": "workbook/session-1.pdf",
+    "pages": [
+     "workbook/session-1-p1.webp",
+     "workbook/session-1-p2.webp",
+     "workbook/session-1-p3.webp"
+    ]
+   }
   },
   {
    "n": 2,
@@ -96,6 +105,103 @@
    "time": "7:00–7:30 PM"
   }
  ],
- "recaps": [],
- "_howToUpdate": "After each session: set sessions[n].video to the unlisted YouTube link (one video for all teams). Add one recap per team to recaps: {team: 9U-10U|11U-12U|13U-14U|15U-17U, session, mainFocus, takeaways[], actions[]}."
+ "recaps": [
+  {
+   "team": "9U-10U",
+   "session": 1,
+   "mainFocus": "Baseball is a game of failure, so put your energy only into what you can control: your effort, attitude, preparation and response.",
+   "takeaways": [
+    "Baseball is a game of failure: even Hall of Famers like Aaron Judge get out about 7 times in 10 at-bats and go right back out ready to play.",
+    "Worrying about anything out of your control is wasted energy.",
+    "Your 4 controllables: Effort, Attitude, Preparation and Response.",
+    "Out of your control: the umpire's strike zone, where you hit in the lineup, bad hops, the weather, whether your line drive gets caught, and winning or losing the game.",
+    "In your control: running hard to first, your pre-pitch routine, how you act in the dugout after a strikeout, and swinging at good pitches.",
+    "No one player wins or loses a game alone. Baseball is a team game."
+   ],
+   "actions": [
+    "Page 5: go down the list and mark each situation In or Out of your control.",
+    "Page 6: write the one thing you waste energy on, then what you'll focus on instead (example: instead of the umpire's call, I'll focus on swinging at good pitches). Fill in your 4 controllables too.",
+    "In practice this week: after a missed ground ball or a bad swing, ask yourself \"Was that in my control?\" Then focus on your next play."
+   ],
+   "parentNotes": [
+    "Praise what he controls instead of the box score. \"I loved how hard you ran to first\" means more than \"too bad that ball got caught.\"",
+    "After games, ask \"What was in your control today?\" before \"How many hits did you get?\"",
+    "When he's upset about an umpire's call or a bad hop, it's fine to say \"That stinks.\" Then ask \"Was that in your control?\" and help him move to the next play.",
+    "Model it yourself: kids notice how adults in the stands react to umpires and bad breaks."
+   ]
+  },
+  {
+   "team": "11U-12U",
+   "session": 1,
+   "mainFocus": "You can't control results like getting a hit or winning the game. You can control your effort, attitude, preparation and, most of all, your response.",
+   "takeaways": [
+    "Baseball is a game of failure: a Hall of Fame .300 hitter still gets out 7 times in 10, and players like Aaron Judge walk back to the dugout ready for the next at-bat.",
+    "Energy spent on what you can't control is wasted energy.",
+    "The spilled milk rule: once the glass drops, you can't get the milk back. The only thing left in your control is cleaning it up, which is your response.",
+    "I can't control the results, but I can control my plan. I can help my team win, but I can't control the win.",
+    "It's okay to be upset, because you're a competitor. The goal is to respond and move on quickly instead of letting your emotions ride up and down.",
+    "Out of your control: the umpire's call, where you hit in the lineup, bad hops, and whether your line drive gets caught. In your control: running hard to first, your pre-pitch routine, and how you walk back to the dugout."
+   ],
+   "actions": [
+    "Page 5: mark each situation In or Out of your control, then write \"Out of my control: the call. In my control: my response.\"",
+    "Page 6: write the one thing you waste the most energy on and what you'll focus on instead, then one specific thing to work on for Effort, Attitude, Preparation and Response.",
+    "At practice this week: focus on what you control in the cage (being on time, hitting the ball hard, swinging at good pitches). If a teammate gets upset over a bad hop or a bad call, remind him: \"That's out of your control.\""
+   ],
+   "parentNotes": [
+    "On the car ride home, start with effort, attitude and response instead of hits and the final score.",
+    "When he's frustrated, let him be frustrated, then help him find the \"clean up the milk\" step: what can he do next?",
+    "Avoid tying his worth to batting average or wins. A hard-hit out is a good at-bat.",
+    "Keep comments about the umpire, lineup and playing time out of earshot. Those are out of his control, and yours."
+   ]
+  },
+  {
+   "team": "13U-14U",
+   "session": 1,
+   "mainFocus": "Stop judging yourself by hits and outs. Put your energy into what you control (effort, attitude, preparation and response) and stay level through the ups and downs.",
+   "takeaways": [
+    "Baseball is a game of failure: Aaron Judge gets out about 7 times in 10 and is still a Hall of Famer. Getting out is normal, not a disaster.",
+    "Getting a hit is out of your control. You can hit three balls hard and go 0-for-3, or hit nothing well and go 3-for-3. Your GameChanger line doesn't decide whether you're good.",
+    "Energy spent on what you can't control, like the umpire's zone, where you hit in the lineup, playing time, bad hops or a caught line drive, is wasted energy.",
+    "Mindset isn't faking positive. After a bad at-bat it's fine to think \"that was brutal.\" What matters is following it with \"I'll bounce back\" and getting ready for the next one.",
+    "Stay level both ways: getting too high after a big game hurts you as much as getting too low after a bad one.",
+    "I can't control the result, but I can control my plan. I can help my team win, but I can't control it completely."
+   ],
+   "actions": [
+    "Page 5: mark each situation In or Out of your control, and finish the umpire example (out of my control: the call; in my control: my response).",
+    "Page 6: write the one thing you waste the most energy on and what you'll focus on instead, then one specific goal each for Effort, Attitude, Preparation and Response.",
+    "In the cage this week: when you mishit a ball, move on to the next pitch. After practice, do a quick reflection in the Elvar app so Coach Mike can respond."
+   ],
+   "parentNotes": [
+    "Try not to treat GameChanger stats as the report card. Ask about the at-bats he's proud of, including hard-hit outs.",
+    "Expect real emotion after a bad game. Give him a little space, then ask what he'll focus on next time.",
+    "Watch for the highs as much as the lows; steady and consistent is the goal.",
+    "Encourage quick reflections in the Elvar app after practices and games (sign-up password 123456, team: Team Evo Academy)."
+   ]
+  },
+  {
+   "team": "15U-17U",
+   "session": 1,
+   "mainFocus": "Getting out is part of the game. Stop reacting to results you can't control and start responding: own your effort, attitude, preparation and response.",
+   "takeaways": [
+    "Baseball is a game of failure: a .300 Hall of Famer like Aaron Judge gets out 7 times in 10. An 0-for-4 is a more normal game than a 4-for-4, so don't act shocked when you get out.",
+    "Energy spent on what you can't control (the umpire's zone, where you hit in the lineup, playing time, whether a line drive gets caught) is wasted energy.",
+    "Respond, don't react. It's fine to be upset after a bad at-bat. What matters is acknowledging it, then moving on to what's next, like cleaning up spilled milk instead of staring at it.",
+    "I can't control the result, but I can control my plan. I can help my team win, but I can't control it. No one game is ever lost by one player.",
+    "Judge your at-bat by what you controlled: if strike three was a bad call, the pitch to own is the 0-1 fastball down the middle you took.",
+    "Scouts and college coaches watch how you handle getting out. A Brewers scout wanted to see a player strike out, and that player got signed because he walked back calm."
+   ],
+   "actions": [
+    "Page 5: mark each situation In or Out of your control, and finish the umpire example (out of my control: the call; in my control: my next at-bat or getting my glove and taking the field).",
+    "Page 6: write the one thing you waste the most energy on and what you'll focus on instead, then commit to one thing each for Effort, Attitude, Preparation and Response (example: a deep breath after every strikeout).",
+    "In the cage this week: expect mishits, since you'll miss more than you barrel. After a bad swing, move straight to the next one. Use the Elvar app after practices and games to reflect and ask Coach Mike questions."
+   ],
+   "parentNotes": [
+    "At this age he can own his development. Ask questions (\"What did you control today?\") rather than giving the play-by-play.",
+    "Playing time and lineup spots will come up. Help him put his energy into what he can control instead of worrying about the coach's decision.",
+    "College coaches and scouts notice body language after failure. Reinforce walking back calm after a strikeout.",
+    "Point him to the portal video and filled-in workbook if he misses a session, and to the Elvar app to ask Coach Mike questions."
+   ]
+  }
+ ],
+ "_howToUpdate": "After each session: set sessions[n].video to the unlisted YouTube link (one video for all teams). Add one recap per team to recaps: {team: 9U-10U|11U-12U|13U-14U|15U-17U, session, mainFocus, takeaways[], actions[]}. Workbook: put the filled-in PDF and page images in evo-academy/workbook/ and set sessions[n].workbook {label, pdf, pages[]}."
 }

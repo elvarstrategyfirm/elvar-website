@@ -128,6 +128,18 @@
   .focus{background:linear-gradient(135deg,#36321f 0%,var(--card) 70%);border:1px solid var(--gold-line);border-radius:20px;padding:26px 28px 28px;margin-bottom:18px;position:relative;overflow:hidden}
   .focus::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold)}
   .focus .txt{font-family:var(--head);font-weight:800;font-size:clamp(19px,2.6vw,25px);line-height:1.35;margin-top:12px}
+  .parents{margin-bottom:18px;border-color:var(--red-line);background:linear-gradient(135deg,rgba(179,18,27,.10) 0%,var(--card) 60%)}
+  .parents h3{color:#e0656b}
+  .parents .bullets li::before{background:var(--red)}
+  .wb{margin-bottom:18px}
+  .wb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .wb-head h3{margin-bottom:0}
+  .wb-pages{color:var(--muted);font-weight:700;letter-spacing:.08em;margin-left:4px}
+  .wb-note{color:var(--muted);font-size:14px;margin:10px 0 16px}
+  .wb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .wb-grid img{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:#fff;transition:transform .15s,border-color .15s}
+  .wb-grid a:hover img{transform:translateY(-2px);border-color:var(--gold-line)}
+  @media (max-width:760px){.wb-grid{grid-template-columns:1fr}}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
   .bullets{list-style:none;display:flex;flex-direction:column;gap:10px}
   .bullets li{position:relative;padding-left:20px;line-height:1.55;font-size:15px;color:var(--body-c)}
@@ -327,6 +339,16 @@ function renderLanding(){
 /* ---------- team view ---------- */
 let team = null, viewN = null;
 const posted = s => !!ytId(s.video);
+/* filled-in workbook pages for a session (same for every team) */
+function workbookBlock(s){
+  const w = s.workbook; if (!w || !(w.pdf || (w.pages||[]).length)) return "";
+  return `<div class="card wb">
+    <div class="wb-head"><h3><span class="ico">&#9998;</span>Filled-In Workbook${w.label?` <span class="wb-pages">${esc(w.label)}</span>`:""}</h3>
+      ${w.pdf ? `<a class="btn-ghost" href="${esc(w.pdf)}" target="_blank" rel="noopener">Open PDF</a>` : ""}</div>
+    <p class="wb-note">Missed something or missed the session? Use these pages to fill in your own booklet.</p>
+    <div class="wb-grid">${(w.pages||[]).map((src,i)=>`<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="Workbook page ${i+1}, filled in" loading="lazy"></a>`).join("")}</div>
+  </div>`;
+}
 function videoBlock(s){
   const id = ytId(s.video);
   if (!id) return `<div class="video"><div class="vpending">The Session ${s.n} video will be posted here soon.</div></div>`;
@@ -368,12 +390,14 @@ function renderTeam(){
       <div class="viewing ${latest?"":"show"}"><span>You're viewing Session ${s.n}.</span><button type="button" data-go="${latestN}">Back to latest &rarr;</button></div>
       <div class="sess-label"><span class="eyebrow">${latest?"Latest session":"Session "+s.n}</span><span class="date">Session ${s.n} &middot; ${esc(s.topic)} &middot; ${esc(fmtDate(s.date))}</span></div>
       ${videoBlock(s)}
+      ${workbookBlock(s)}
       ${r ? `
       <div class="focus"><div class="eyebrow">${esc(g.label)} &middot; Main Focus</div><div class="txt">${esc(r.mainFocus)}</div></div>
       <div class="grid2">
         <div class="card"><h3><span class="ico">&#9733;</span>Key Takeaways</h3>${list(r.takeaways)}</div>
         <div class="card"><h3><span class="ico">&#10003;</span>Your Actions This Week</h3><ol class="actions">${(r.actions||[]).map(t=>`<li><span>${fmtItem(t)}</span></li>`).join("")}</ol></div>
-      </div>` : `<div class="empty" style="padding:34px 24px"><h2>Your ${esc(g.label)} recap is on the way</h2><p>Coach Mike is writing up your team's main focus, takeaways and actions for this session.</p></div>`}`;
+      </div>
+      ${(r.parentNotes||[]).length ? `<div class="card parents"><h3><span class="ico">&#9829;</span>For Parents</h3>${list(r.parentNotes)}</div>` : ""}` : `<div class="empty" style="padding:34px 24px"><h2>Your ${esc(g.label)} recap is on the way</h2><p>Coach Mike is writing up your team's main focus, takeaways and actions for this session.</p></div>`}`;
   }
 
   html += `
