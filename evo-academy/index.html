@@ -349,11 +349,15 @@ function workbookBlock(s){
     <div class="wb-grid">${(w.pages||[]).map((src,i)=>`<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="Workbook page ${i+1}, filled in" loading="lazy"></a>`).join("")}</div>
   </div>`;
 }
-function videoBlock(s){
+const fmtClock = sec => { sec = Math.max(0, Math.round(sec||0)); const h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), s2 = sec%60; return h ? `${h}:${String(m).padStart(2,"0")}:${String(s2).padStart(2,"0")}` : `${m}:${String(s2).padStart(2,"0")}`; };
+/* one recording covers every group back to back; each group's part starts at its videoStart (seconds) */
+function videoBlock(s, g){
   const id = ytId(s.video);
   if (!id) return `<div class="video"><div class="vpending">The Session ${s.n} video will be posted here soon.</div></div>`;
-  if (canEmbed) return `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1" title="Session ${s.n} video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
-  return `<div class="video"><a class="vlink" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><span class="play"><svg width="28" height="28" viewBox="0 0 24 24" fill="#0C0C0C"><path d="M8 5v14l11-7z"/></svg></span><span class="lbl">Watch Session ${s.n}</span><span class="sub">Opens on YouTube</span></a></div>`;
+  const start = (g && (s.starts||{})[g.id] != null) ? s.starts[g.id] : ((g && g.videoStart) || 0);
+  const watch = `https://www.youtube.com/watch?v=${id}${start?`&t=${start}s`:""}`;
+  if (canEmbed) return `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1${start?`&start=${start}`:""}" title="Session ${s.n} video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+  return `<div class="video"><a class="vlink" href="${watch}" target="_blank" rel="noopener"><span class="play"><svg width="28" height="28" viewBox="0 0 24 24" fill="#0C0C0C"><path d="M8 5v14l11-7z"/></svg></span><span class="lbl">Watch Session ${s.n}</span><span class="sub">Opens on YouTube</span></a></div>`;
 }
 
 function renderTeam(){
@@ -389,7 +393,7 @@ function renderTeam(){
     html += `
       <div class="viewing ${latest?"":"show"}"><span>You're viewing Session ${s.n}.</span><button type="button" data-go="${latestN}">Back to latest &rarr;</button></div>
       <div class="sess-label"><span class="eyebrow">${latest?"Latest session":"Session "+s.n}</span><span class="date">Session ${s.n} &middot; ${esc(s.topic)} &middot; ${esc(fmtDate(s.date))}</span></div>
-      ${videoBlock(s)}
+      ${videoBlock(s, g)}
       ${workbookBlock(s)}
       ${r ? `
       <div class="focus"><div class="eyebrow">${esc(g.label)} &middot; Main Focus</div><div class="txt">${esc(r.mainFocus)}</div></div>

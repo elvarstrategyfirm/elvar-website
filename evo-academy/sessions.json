@@ -74,7 +74,8 @@
     9,
     10
    ],
-   "time": "5:30–6:00 PM"
+   "time": "5:30–6:00 PM",
+   "videoStart": 0
   },
   {
    "id": "11U-12U",
@@ -83,7 +84,8 @@
     11,
     12
    ],
-   "time": "6:00–6:30 PM"
+   "time": "6:00–6:30 PM",
+   "videoStart": 1800
   },
   {
    "id": "13U-14U",
@@ -92,7 +94,8 @@
     13,
     14
    ],
-   "time": "6:30–7:00 PM"
+   "time": "6:30–7:00 PM",
+   "videoStart": 3600
   },
   {
    "id": "15U-17U",
@@ -102,7 +105,8 @@
     16,
     17
    ],
-   "time": "7:00–7:30 PM"
+   "time": "7:00–7:30 PM",
+   "videoStart": 5400
   }
  ],
  "recaps": [
@@ -203,5 +207,5 @@
    ]
   }
  ],
- "_howToUpdate": "After each session: set sessions[n].video to the unlisted YouTube link (one video for all teams). Add one recap per team to recaps: {team: 9U-10U|11U-12U|13U-14U|15U-17U, session, mainFocus, takeaways[], actions[]}. Workbook: put the filled-in PDF and page images in evo-academy/workbook/ and set sessions[n].workbook {label, pdf, pages[]}."
+ "_howToUpdate": "After each session: set sessions[n].video to the unlisted YouTube link (one video for all teams). Add one recap per team to recaps: {team: 9U-10U|11U-12U|13U-14U|15U-17U, session, mainFocus, takeaways[], actions[]}. Workbook: put the filled-in PDF and page images in evo-academy/workbook/ and set sessions[n].workbook {label, pdf, pages[]}. Each session video is one ~2-hour recording of all groups; groups[].videoStart (seconds) sets where each group's part starts (0, 30:00, 1:00:00, 1:30:00). Override for one session with sessions[n].starts {groupId: seconds}."
 }
