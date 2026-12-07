@@ -33,6 +33,12 @@
      "workbook/session-1-p2.webp",
      "workbook/session-1-p3.webp"
     ]
+   },
+   "starts": {
+    "9U-10U": 0,
+    "11U-12U": 1945,
+    "13U-14U": 3660,
+    "15U-17U": 5400
    }
   },
   {
