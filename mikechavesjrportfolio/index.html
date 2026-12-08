@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Mike Chaves Jr. — Learning &amp; Leadership Development Portfolio</title>
+<meta name="description" content="Learning and leadership development portfolio of Mike Chaves Jr., MSc.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#262626;--bg2:#1d1d1d;--card:#2e2e2e;--line:#3a3a3a;--gold:#C9A84C;--gold2:#d8b964;--white:#fff;--text:#d9d9d9;--muted:#8a8a8a;--soft:rgba(201,168,76,.12)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Montserrat',sans-serif;line-height:1.65;font-size:16px}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .gold{color:var(--gold)}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+  h2{font-size:clamp(28px,3.4vw,42px);font-weight:800;color:var(--white);line-height:1.15;letter-spacing:-.01em;margin-top:12px}
+  h3{font-size:20px;font-weight:800;color:var(--white);line-height:1.3}
+  section{padding:96px 0;scroll-margin-top:70px}
+  section.dark{background:var(--bg2)}
+  .lead{margin-top:16px;max-width:760px;color:#c9c9c9;font-size:17px}
+  p + p{margin-top:12px}
+  b{color:var(--white);font-weight:600}
+
+  /* NAV */
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+  nav.scrolled{background:rgba(29,29,29,.94);backdrop-filter:blur(10px);border-color:var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .mini{font-weight:900;font-size:20px;color:var(--white);letter-spacing:.02em}
+  .links{display:flex;align-items:center;gap:24px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+  .links a{color:#bdbdbd;transition:color .2s}.links a:hover{color:var(--white)}
+  .nav-cta{color:#1d1d1d!important;background:var(--gold);padding:9px 16px;border-radius:999px;font-weight:800;letter-spacing:.14em}
+  .nav-cta:hover{background:var(--gold2)}
+
+  /* HERO */
+  .hero{position:relative;padding:150px 0 90px;overflow:hidden}
+  .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.07) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 30% 30%,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse at 30% 30%,#000 20%,transparent 70%)}
+  .hero .wrap{position:relative}
+  .hero h1{font-size:clamp(40px,6.2vw,78px);font-weight:900;color:var(--white);line-height:1.02;letter-spacing:-.02em;margin-top:18px}
+  .hero .role{margin-top:18px;font-size:clamp(13px,1.3vw,16px);font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#bdbdbd}
+  .hero .intro{margin-top:26px;max-width:780px;font-size:clamp(16px,1.5vw,19px);color:#d0d0d0}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;transition:background .2s,border-color .2s,color .2s}
+  .btn.solid{background:var(--gold);color:#1d1d1d}.btn.solid:hover{background:var(--gold2)}
+  .btn.ghost{border:1px solid var(--line);color:var(--white)}.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .stat .n{font-size:clamp(26px,2.8vw,36px);font-weight:900;color:var(--gold);line-height:1}
+  .stat .l{margin-top:10px;font-size:13px;color:#bdbdbd;line-height:1.45}
+
+  /* cards & grids */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;transition:border-color .25s,transform .25s}
+  .card:hover{border-color:rgba(201,168,76,.55);transform:translateY(-2px)}
+  .card .k{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+  .card p{margin-top:10px;font-size:15px;color:#c4c4c4}
+  .card ul{margin-top:12px}
+  ul.dots{list-style:none}
+  ul.dots li{position:relative;padding-left:20px;font-size:15px;color:#c9c9c9;margin-top:8px}
+  ul.dots li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+
+  /* project block */
+  .project{margin-top:44px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .pill{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:#bdbdbd}
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start;margin-top:40px}
+  .block-h{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--white);margin:30px 0 4px}
+  .block-h:first-child{margin-top:0}
+
+  /* flow steps */
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:40px;counter-reset:s}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 16px;counter-increment:s;position:relative}
+  .step::before{content:counter(s,decimal-leading-zero);font-size:12px;font-weight:900;color:var(--gold);letter-spacing:.1em}
+  .step h4{font-size:15px;font-weight:800;color:var(--white);margin-top:6px}
+  .step p{font-size:13px;color:#b5b5b5;margin-top:6px;line-height:1.5}
+
+  /* gallery */
+  .gallery{display:grid;gap:14px;margin-top:40px}
+  .gallery.wide{grid-template-columns:repeat(2,1fr)}
+  .gallery.tall{grid-template-columns:repeat(4,1fr)}
+  .shot{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in;transition:border-color .25s,transform .25s;text-align:left;color:inherit;font:inherit;padding:0}
+  .shot:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .shot img{width:100%;background:#fff}
+  .gallery.tall .shot img{aspect-ratio:760/983;object-fit:cover;object-position:top}
+  .gallery.wide .shot img{aspect-ratio:16/9;object-fit:cover}
+  .shot .cap{padding:12px 14px;font-size:12px;font-weight:600;color:#bdbdbd;letter-spacing:.02em}
+
+  /* sessions table */
+  .sessions{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+  .sessions th{text-align:left;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:0 10px 10px;border-bottom:1px solid var(--line)}
+  .sessions td{padding:12px 10px;border-bottom:1px solid var(--line);color:#cfcfcf;vertical-align:top}
+  .sessions td:first-child{color:var(--gold);font-weight:800;white-space:nowrap}
+
+  /* downloads */
+  .dl{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px;transition:border-color .2s}
+  .dl:hover{border-color:var(--gold)}
+  .dl .t{font-size:14px;font-weight:700;color:var(--white)}
+  .dl .s{font-size:12px;color:var(--muted)}
+  .dl .go{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+
+  /* quote */
+  .quote{border-left:4px solid var(--gold);background:var(--soft);border-radius:0 14px 14px 0;padding:22px 26px;margin-top:30px;font-size:17px;color:var(--white);font-weight:600;line-height:1.55}
+
+  /* timeline */
+  .tl{margin-top:36px;border-left:2px solid var(--line);padding-left:26px}
+  .tl .item{position:relative;padding-bottom:28px}
+  .tl .item::before{content:"";position:absolute;left:-33px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--bg2)}
+  .tl .when{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .tl .what{font-size:16px;font-weight:800;color:var(--white);margin-top:2px}
+  .tl .where{font-size:14px;color:#b5b5b5}
+
+  .contact{text-align:center}
+  .contact .lead{margin:16px auto 0}
+  .contact .btns{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;font-size:12px;color:var(--muted)}
+  footer .credit{margin-top:8px;color:#6e6e6e;font-size:11px}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(10,10,10,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:30px;cursor:zoom-out}
+  .lb.open{display:flex}
+  .lb img{max-width:min(1200px,100%);max-height:88vh;border-radius:10px;background:#fff}
+  .lb .lbcap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#cfcfcf;font-size:13px}
+
+  .fade{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .fade.in{opacity:1;transform:none}
+
+  @media (max-width:960px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .split,.grid2{grid-template-columns:1fr}
+    .grid3{grid-template-columns:1fr 1fr}
+    .flow{grid-template-columns:1fr 1fr}
+    .gallery.tall{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:640px){
+    .links a:not(.nav-cta){display:none}
+    .grid3,.gallery.wide{grid-template-columns:1fr}
+    section{padding:72px 0}
+    .hero{padding:120px 0 70px}
+    .btn{font-size:11px;letter-spacing:.1em}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="mini" aria-label="Back to top">MIKE CHAVES <span class="gold">JR.</span></a>
+    <div class="links">
+      <a href="#mes-hub">Programs</a>
+      <a href="#coaching">Coaching Tools</a>
+      <a href="#elvar">Elvar</a>
+      <a href="#about">About</a>
+      <a class="nav-cta" href="mailto:mike@elvarstrategyfirm.com">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="eyebrow">Learning &amp; Leadership Development Portfolio</div>
+    <h1>Mike Chaves Jr., <span class="gold">MSc</span></h1>
+    <p class="role">Training design &nbsp;·&nbsp; Leadership development &nbsp;·&nbsp; Performance psychology</p>
+    <p class="intro">I design training that leaders actually use the next day. At <b>BJ's Wholesale Club</b> I build certification programs, coaching tools and facilitator kits for frontline and club leaders across a 12-club region. Through <b>Elvar Strategy Firm</b>, I run performance-mindset programs for athletes, teams and business owners. The common thread is <b>human behavior</b>: helping people understand how they think and act under pressure, then build habits that hold up.</p>
+    <div class="btns">
+      <a class="btn solid" href="#mes-hub">See the work</a>
+      <a class="btn ghost" href="mailto:mike@elvarstrategyfirm.com">mike@elvarstrategyfirm.com</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="n">12</div><div class="l">clubs across NH, ME and MA that I support as Regional Business Partner, Membership</div></div>
+      <div class="stat"><div class="n">8-hr</div><div class="l">MES Certification &amp; Leadership Training Hub, built end to end and rolled out through field facilitators</div></div>
+      <div class="stat"><div class="n">6</div><div class="l">sessions in Leadership Foundations, a 3-month cohort program for club leaders</div></div>
+      <div class="stat"><div class="n">360+</div><div class="l">youth athletes across Elvar's team partnerships with Evo Academy and NE Eagles</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- MES HUB -->
+<section class="dark" id="mes-hub">
+  <div class="wrap fade">
+    <div class="eyebrow">Featured program · BJ's Wholesale Club · 2026</div>
+    <h2>Member Experience Supervisor <span class="gold">Certification &amp; Leadership Training Hub</span></h2>
+    <p class="lead">A full-day, in-person training experience for Member Experience Supervisors (MES), the frontline leaders who own membership performance and the checkout experience in every club. I designed the program, wrote every component, and built the kit so any field leader could deliver it consistently.</p>
+    <div class="meta">
+      <span class="pill">Needs analysis</span><span class="pill">Instructional design</span><span class="pill">Facilitator enablement</span><span class="pill">Train-the-trainer</span><span class="pill">Evaluation</span>
+    </div>
+
+    <div class="split">
+      <div>
+        <div class="block-h">The problem</div>
+        <p>MES leaders had a certification, job aids and daily reports, but many were "reading the news": reciting metrics to their teams without connecting them to the behaviors that move them. Tools like the Daily Drive were being filled out rather than used to lead.</p>
+        <div class="block-h">The design choice</div>
+        <p><b>Don't reinvent the wheel.</b> Everything in the hub is pulled from the existing MES Certification, BJ's five Core Skills and current membership best practices. The program reinforces Talent Development's work and adds a leadership lens, so it supports company standards instead of competing with them.</p>
+        <div class="block-h">How it's built to stick</div>
+        <ul class="dots">
+          <li>An interactive workbook, labeled slide by slide, so leaders apply, not just listen</li>
+          <li>One written commitment per section, revisited on my next club visit</li>
+          <li>Real reports and sample metrics used in live activities</li>
+          <li>Peer-to-peer discussion built into every section ("if you learn more from your peers than from me, the session did its job")</li>
+          <li>Mandatory feedback survey at close to improve the next cohort</li>
+        </ul>
+      </div>
+      <div>
+        <div class="card">
+          <div class="k">What I built</div>
+          <ul class="dots">
+            <li><b>97-page facilitator guide &amp; script</b> with timestamps, talking points, pause-and-ask prompts and facilitator notes</li>
+            <li><b>Slide deck</b>, deliberately light: the script carries the teaching</li>
+            <li><b>36-page participant workbook</b> with fill-ins, activities and commitments in slide order</li>
+            <li><b>Certification alignment sheet</b> mapping every topic to its slides, with star markers on certification content</li>
+            <li><b>Sample metrics &amp; best-practice packet</b> for hands-on activities</li>
+            <li><b>Train-the-trainer call deck</b> and open office hours for the field facilitators delivering it</li>
+          </ul>
+        </div>
+        <div class="quote">"Slides are somewhat useless without the script by design. We are not reading slides; we expand in the script."</div>
+      </div>
+    </div>
+
+    <div class="flow">
+      <div class="step"><h4>Metrics</h4><p>Access and read the daily report, pace to goal by day of week, and turn the data into one clear daily focus.</p></div>
+      <div class="step"><h4>Daily Drive</h4><p>The why behind each section, quick team check-ins, and the leadership pass-off between shifts.</p></div>
+      <div class="step"><h4>Superior Member Service</h4><p>What great looks like at checkout and how behaviors connect to loyalty and business results.</p></div>
+      <div class="step"><h4>Coaching</h4><p>In-the-moment reinforcement vs. a dedicated scorecard conversation, built around five pillars.</p></div>
+      <div class="step"><h4>Recap &amp; commit</h4><p>A day in the life of an MES, and personal commitments carried back to the club.</p></div>
+    </div>
+
+    <div class="gallery wide">
+      <button class="shot" data-full="img/mes-flow.jpg"><img src="img/mes-flow.jpg" alt="The flow of the hub" loading="lazy"><div class="cap">Train-the-trainer deck: the flow of the hub</div></button>
+      <button class="shot" data-full="img/mes-script-workbook.jpg"><img src="img/mes-script-workbook.jpg" alt="Slides compared with the workbook" loading="lazy"><div class="cap">How the slides pair with the participant workbook</div></button>
+      <button class="shot" data-full="img/mes-cover.jpg"><img src="img/mes-cover.jpg" alt="MES Training Hub title slide" loading="lazy"><div class="cap">Participant slide deck</div></button>
+      <button class="shot" data-full="img/mes-role.jpg"><img src="img/mes-role.jpg" alt="Role clarity slide" loading="lazy"><div class="cap">Role clarity &amp; objectives</div></button>
+    </div>
+    <div class="gallery tall">
+      <button class="shot" data-full="img/mes-script-page.jpg"><img src="img/mes-script-page.jpg" alt="Facilitator script page" loading="lazy"><div class="cap">Facilitator script: the telephone activity</div></button>
+      <button class="shot" data-full="img/mes-workbook-cover.jpg"><img src="img/mes-workbook-cover.jpg" alt="Participant workbook cover" loading="lazy"><div class="cap">Participant workbook</div></button>
+      <button class="shot" data-full="img/mes-workbook-page.jpg"><img src="img/mes-workbook-page.jpg" alt="Workbook core skills page" loading="lazy"><div class="cap">Workbook: tying the day to BJ's Core Skills</div></button>
+      <button class="shot" data-full="img/mes-cert.jpg"><img src="img/mes-cert.jpg" alt="Certification alignment sheet" loading="lazy"><div class="cap">Certification alignment sheet with slide references</div></button>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP FOUNDATIONS -->
+<section id="foundations">
+  <div class="wrap fade">
+    <div class="eyebrow">Cohort program · BJ's Wholesale Club</div>
+    <h2>Leadership <span class="gold">Foundations</span></h2>
+    <p class="lead">A 3-month development program for club leaders, run in small cohorts of 6–8. Two 30-minute group sessions a month keep it light enough to fit a club schedule, and each session builds on the last: communication first, then decisions, then accountability. Every leader gets a 24-page write-in booklet that stays with them as a reference.</p>
+
+    <div class="split">
+      <div>
+        <table class="sessions">
+          <thead><tr><th>#</th><th>Month &amp; session</th></tr></thead>
+          <tbody>
+            <tr><td>01</td><td><b>Communicating at a High Level</b><br>Self-talk, emotional regulation &amp; body language</td></tr>
+            <tr><td>02</td><td>Positive reinforcement &amp; asking the right questions</td></tr>
+            <tr><td>03</td><td><b>Decision-Making in Your Club</b><br>The decision-making quadrants</td></tr>
+            <tr><td>04</td><td>End-to-end delegation: "delegate to validate"</td></tr>
+            <tr><td>05</td><td><b>Managerial Courage</b><br>Different types of accountability habits</td></tr>
+            <tr><td>06</td><td>Making tough conversations impactful</td></tr>
+          </tbody>
+        </table>
+        <div class="block-h" style="margin-top:30px">Signature tools</div>
+        <ul class="dots">
+          <li><b>Neutral Self-Talk equation</b>: facts + "but" + opportunity, to move leaders from blame to next steps</li>
+          <li><b>Reinforcement ratio</b>, drawing on Will Guidara's <i>Unreasonable Hospitality</i>: celebrate small behaviors early and often</li>
+          <li><b>Repeat-back</b>: swap "let me know if you have questions" for "walk me through your next steps"</li>
+          <li><b>Scripted openings and closings</b> for tough conversations that are direct, calm and factual</li>
+        </ul>
+        <a class="dl" href="files/Leadership_Foundations_Program_Booklet.pdf" target="_blank" rel="noopener">
+          <div><div class="t">Leadership Foundations participant booklet</div><div class="s">PDF · 24 pages</div></div><span class="go">View ↗</span>
+        </a>
+      </div>
+      <div class="gallery" style="grid-template-columns:1fr 1fr;margin-top:0">
+        <button class="shot" data-full="img/lf-cover.jpg"><img src="img/lf-cover.jpg" alt="Leadership Foundations booklet cover" loading="lazy"><div class="cap">Booklet cover</div></button>
+        <button class="shot" data-full="img/lf-quadrants.jpg"><img src="img/lf-quadrants.jpg" alt="Decision-making quadrant page" loading="lazy"><div class="cap">Session 3: decision quadrants</div></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COACHING TOOLS -->
+<section class="dark" id="coaching">
+  <div class="wrap fade">
+    <div class="eyebrow">Coaching conversation kits · ACMs &amp; Club Managers</div>
+    <h2>Coaching guides <span class="gold">&amp; impact sheets</span></h2>
+    <p class="lead">Paired kits for one-on-one development conversations. The <b>coaching guide</b> gives the trainer read-aloud language, pause-for-understanding questions and a step-by-step conversation playbook. The <b>impact sheet</b> is the one-page takeaway the leader keeps, with the framework, habits to practice and a goal for the week.</p>
+
+    <div class="grid2" style="margin-top:40px">
+      <div class="card">
+        <div class="k">Accountability · Managerial Courage</div>
+        <h3>Avoider, Fixer or Enforcer?</h3>
+        <p>Leaders find their default when expectations slip, see how their intent differs from what the team feels, and practice a four-step script: <b>Expectation → Reality → Ownership → Support</b>.</p>
+        <p style="color:var(--white);font-weight:600">"Courage is not loud — it's steady. Consistency is not harsh — it's fair."</p>
+        <a class="dl" href="files/Managerial_Courage_Coaching_Guide.pdf" target="_blank" rel="noopener"><div><div class="t">Coaching conversation guide</div><div class="s">PDF · 5 pages</div></div><span class="go">View ↗</span></a>
+        <a class="dl" href="files/Managerial_Courage_Impact_Sheet.pdf" target="_blank" rel="noopener"><div><div class="t">Trainee impact &amp; habit sheet</div><div class="s">PDF · 3 pages</div></div><span class="go">View ↗</span></a>
+      </div>
+      <div class="card">
+        <div class="k">Agility · Making Better Decisions</div>
+        <h3>Do it, schedule it, delegate it, delete it</h3>
+        <p>The decision-making quadrants translated into real club situations, plus a delegation checklist: <b>Expectations → Tools → Follow-up → Celebrate</b>. Leaders name one decision they over-own and move it to the right quadrant.</p>
+        <p style="color:var(--white);font-weight:600">"Good leadership isn't about making more decisions. It's about making the right decisions at the right level."</p>
+        <a class="dl" href="files/Decision_Making_Coaching_Guide.pdf" target="_blank" rel="noopener"><div><div class="t">Coaching conversation guide</div><div class="s">PDF · 7 pages</div></div><span class="go">View ↗</span></a>
+        <a class="dl" href="files/Decision_Making_Impact_Sheet.pdf" target="_blank" rel="noopener"><div><div class="t">Trainee impact sheet</div><div class="s">PDF · 4 pages</div></div><span class="go">View ↗</span></a>
+      </div>
+    </div>
+
+    <div class="gallery tall">
+      <button class="shot" data-full="img/guide-courage.jpg"><img src="img/guide-courage.jpg" alt="Managerial courage coaching guide" loading="lazy"><div class="cap">Managerial courage guide</div></button>
+      <button class="shot" data-full="img/sheet-courage.jpg"><img src="img/sheet-courage.jpg" alt="Managerial courage impact sheet" loading="lazy"><div class="cap">Managerial courage impact sheet</div></button>
+      <button class="shot" data-full="img/guide-decisions.jpg"><img src="img/guide-decisions.jpg" alt="Decision-making coaching guide" loading="lazy"><div class="cap">Decision-making guide</div></button>
+      <button class="shot" data-full="img/sheet-decisions.jpg"><img src="img/sheet-decisions.jpg" alt="Decision-making impact sheet" loading="lazy"><div class="cap">Decision-making impact sheet</div></button>
+    </div>
+  </div>
+</section>
+
+<!-- FIELD TOOLS -->
+<section id="field">
+  <div class="wrap fade">
+    <div class="eyebrow">Performance systems · BJ's Wholesale Club</div>
+    <h2>Tools that make good leadership <span class="gold">easier to do</span></h2>
+    <p class="lead">Training only lands when leaders have the time and the information to act on it. Alongside formal programs, I build the systems that support learning on the floor.</p>
+    <div class="grid3" style="margin-top:40px">
+      <div class="card"><div class="k">Coaching system</div><h3>Bottom-quartile club coaching</h3><p>A club-by-club coaching system for lower-performing clubs, with prep documents, action plans and ready-to-use talk tracks for leaders.</p></div>
+      <div class="card"><div class="k">Scheduling</div><h3>Schedule validation suite</h3><p>Weekly Excel checks of leadership and frontline coverage against standard, rolled into one per-club fix list that any leader can work through.</p></div>
+      <div class="card"><div class="k">Analytics</div><h3>Member-satisfaction driver studies</h3><p>Correlation studies across 21–22 regions linking staffing and behaviors to member satisfaction, used to focus coaching where it moves results.</p></div>
+      <div class="card"><div class="k">Engagement</div><h3>Region team challenge</h3><p>A club competition on Premium Tier and co-brand applications with weekly leaderboards and recognition, built to reinforce the behaviors taught in training.</p></div>
+      <div class="card"><div class="k">Microlearning</div><h3>Animated pitch training video</h3><p>An interactive animated video that walks membership teams through the WOW pitch and objection handling, with pause-and-practice moments.</p></div>
+      <div class="card"><div class="k">Onboarding</div><h3>New-leader onboarding</h3><p>One-on-one onboarding for new MES leaders covering Premium Tier, MES leadership expectations and a membership reference binder.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ELVAR -->
+<section class="dark" id="elvar">
+  <div class="wrap fade">
+    <div class="eyebrow">Founder · Elvar Strategy Firm · 2024–present</div>
+    <h2>EL<span class="gold">V</span>AR: Understand Yourself. <span class="gold">Perform Better.</span></h2>
+    <p class="lead">My independent performance-mindset practice. The same learning design principles apply here: short sessions, a workbook people write in, clear weekly actions, and a place to revisit what they learned.</p>
+    <div class="grid3" style="margin-top:40px">
+      <div class="card"><div class="k">Team programs</div><h3>Mindset Development Programs</h3><p>Six-session virtual programs for youth baseball organizations (Evo Academy, NE Eagles), grouped by age, each paired with a co-branded print workbook and slides. Topics include self-talk, controlling emotions (E + R = O), confidence, pressure and resetting after mistakes.</p></div>
+      <div class="card"><div class="k">Digital learning</div><h3>Team &amp; athlete portals</h3><p>Web portals where athletes and families rewatch each session, see the main focus, key takeaways and actions for the week. One-on-one athletes get private, password-protected recap dashboards after every session.</p></div>
+      <div class="card"><div class="k">Leaders &amp; owners</div><h3>One-on-one coaching</h3><p>25-minute virtual sessions for athletes, coaches and business owners, plus coach-alignment and parent sessions. The Elvar app adds structured post-practice and post-game reflection.</p></div>
+    </div>
+    <div class="btns">
+      <a class="btn ghost" href="/team-partnerships">Team partnerships ↗</a>
+      <a class="btn ghost" href="/elvar-business">Elvar Business ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap fade">
+    <div class="split" style="margin-top:0">
+      <div>
+        <div class="eyebrow">How I design</div>
+        <h2>Principles behind <span class="gold">the work</span></h2>
+        <ul class="dots" style="margin-top:24px">
+          <li><b>Apply, don't just listen.</b> Every session has a workbook, an activity and a written commitment.</li>
+          <li><b>Build on what exists.</b> Align to the organization's certifications, competencies and job aids instead of creating something new to remember.</li>
+          <li><b>Make it easy to deliver.</b> Scripts and facilitator guides keep the message consistent no matter who teaches it.</li>
+          <li><b>Behavior over numbers.</b> Connect every metric to the habits that drive it, then coach those habits.</li>
+          <li><b>Follow up in the field.</b> Learning is checked on the floor, not at the end of a session.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="eyebrow">Background</div>
+        <div class="tl">
+          <div class="item"><div class="when">2025 – present</div><div class="what">Regional Business Partner, Membership</div><div class="where">BJ's Wholesale Club · 12 clubs, Region 01 (NH · ME · MA)</div></div>
+          <div class="item"><div class="when">2024 – present</div><div class="what">Founder</div><div class="where">Elvar Strategy Firm</div></div>
+          <div class="item"><div class="when">Previously</div><div class="what">Director of Partnerships / Mental Performance Specialist</div><div class="where">My360Mindset</div></div>
+          <div class="item"><div class="when">Previously</div><div class="what">Assistant Manager, Guest Experience</div><div class="where">lululemon</div></div>
+          <div class="item"><div class="when">Education</div><div class="what">MS, Psychology</div><div class="where">Keiser University · performance and industrial-organizational psychology. BS, Psychology, with a focus in behavioral change.</div></div>
+          <div class="item" style="padding-bottom:0"><div class="when">Athletics</div><div class="what">Former collegiate catcher</div><div class="where">Worcester State · Keiser University · Cape Cod League (Orleans Firebirds)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="dark contact">
+  <div class="wrap fade">
+    <div class="eyebrow">Let's talk</div>
+    <h2>Thanks for taking a look.</h2>
+    <p class="lead">I'm glad to walk through any of these programs, the full facilitator materials, or how I'd approach learning and development for your team.</p>
+    <div class="btns">
+      <a class="btn solid" href="mailto:mike@elvarstrategyfirm.com">Email Mike</a>
+      <a class="btn ghost" href="https://www.instagram.com/elvarmindset" target="_blank" rel="noopener">@elvarmindset</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>Mike Chaves Jr. · Learning &amp; Leadership Development Portfolio</div>
+  <div class="credit">Prepared by Michael Chaves Jr.</div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true"><img alt=""><div class="lbcap"></div></div>
+
+<script>
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20),{passive:true});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+  document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+  const lb=document.getElementById('lb'),lbImg=lb.querySelector('img'),lbCap=lb.querySelector('.lbcap');
+  document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{
+    lbImg.src=b.dataset.full;lbImg.alt=b.querySelector('img').alt;lbCap.textContent=b.querySelector('.cap').textContent;lb.classList.add('open');
+  }));
+  lb.addEventListener('click',()=>lb.classList.remove('open'));
+  addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+</script>
+</body>
+</html>
