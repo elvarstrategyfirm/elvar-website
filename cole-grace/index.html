@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cole & Grace wedding</title>
+<meta name="claude:search" content="A private wedding photo gallery for Cole and Grace. Guests scroll a clean grid of photos, tap one to view it full screen and swipe through, and save photos to their phone or download them all. Simple white layout with an elegant serif title, like a wedding photographer's client gallery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#1a1a1a,#f2f2f2);--mute:light-dark(#777,#999);--line:light-dark(#e6e6e6,#2a2a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button,a.btn{font:500 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{text-align:center;padding:56px 20px 32px}
+h1{font:500 clamp(40px,9vw,64px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0;letter-spacing:.01em}
+.sub{color:var(--mute);margin:10px 0 22px;font-size:15px}
+.note{color:var(--mute);font-size:13px;margin:14px 0 0}
+</style>
+<header>
+  <h1>Cole &amp; Grace</h1>
+  <p class="sub" id="sub">Wedding photos</p>
+  <a class="btn" id="all" href="#" hidden>Download all photos</a>
+  <p class="note">Tap any photo to view it and save it to your phone.</p>
+  <p class="note" id="sample" hidden>Sample placeholders shown until the real photos are added.</p>
+</header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:0 4px 60px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}main{padding:0 16px 80px}}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.grid button{all:unset;cursor:pointer;aspect-ratio:1;display:block;background:var(--line);overflow:hidden;position:relative}
+.play{position:absolute;right:6px;bottom:6px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:12px;display:grid;place-items:center;padding-left:2px}
+.grid img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s}
+.grid button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:0 20px 40px}
+</style>
+<main><div class="grid" id="grid"></div></main>
+<footer>With love, for Cole &amp; Grace</footer>
+
+<style>
+.lb{position:fixed;inset:0;background:#000;color:#fff;z-index:10;display:flex;flex-direction:column}
+.lb[hidden]{display:none}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top))}
+.bar button{color:#fff;border-color:rgba(255,255,255,.5)}
+.bar .x{border:0;font-size:28px;padding:0 12px}
+.count{font-size:14px;color:#bbb}
+.track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:8px}
+.slide img,.slide video{max-width:100%;max-height:100%;object-fit:contain}
+.nav{position:absolute;top:50%;transform:translateY(-50%);border:0!important;font-size:34px;color:#fff;background:rgba(0,0,0,.3)!important;display:none}
+@media(hover:hover){.nav{display:inline-flex}}
+.prev{left:8px}.next{right:8px}
+.bottom{text-align:center;padding:12px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.bottom button{background:#fff;color:#000;border-color:#fff;font-size:16px;padding:0 28px}
+.msg{font-size:13px;color:#bbb;min-height:20px;margin-top:6px}
+</style>
+<div class="lb" id="lb" hidden role="dialog" aria-label="Photo viewer">
+  <div class="bar">
+    <span class="count" id="count"></span>
+    <button class="x" id="close" aria-label="Close">×</button>
+  </div>
+  <div class="track" id="track"></div>
+  <button class="nav prev" id="prev" aria-label="Previous photo">‹</button>
+  <button class="nav next" id="next" aria-label="Next photo">›</button>
+  <div class="bottom">
+    <button id="save">Save photo</button>
+    <div class="msg" id="msg"></div>
+  </div>
+</div>
+
+<script>
+{
+// ===== Settings: fill these in when the real photos are added =====
+// Each photo needs a small preview (thumbs/) and a full-size copy (full/) with the same file name.
+const PHOTOS = [{"f":"CG-001.jpg"},{"f":"CG-002.jpg"},{"f":"CG-003.jpg"},{"f":"CG-004.jpg"},{"f":"CG-005.jpg"},{"f":"CG-006.jpg"},{"f":"CG-007.jpg"},{"f":"CG-008.jpg"},{"f":"CG-009.jpg"},{"f":"CG-010.jpg"},{"f":"CG-011.jpg"},{"f":"CG-012.jpg"},{"f":"CG-013.jpg"},{"f":"CG-014.jpg"},{"f":"CG-015.jpg"},{"f":"CG-016.jpg"},{"f":"CG-017.jpg"},{"f":"CG-018.jpg"},{"f":"CG-019.jpg"},{"f":"CG-020.jpg"},{"f":"CG-021.jpg"},{"f":"CG-022.jpg"},{"f":"CG-023.jpg"},{"f":"CG-024.jpg"},{"f":"CG-025.jpg"},{"f":"CG-026.jpg"},{"f":"CG-027.jpg"},{"f":"CG-028.jpg"},{"f":"CG-029.jpg"},{"f":"CG-030.jpg"},{"f":"CG-031.jpg"},{"f":"CG-032.jpg"},{"f":"CG-033.jpg"},{"f":"CG-034.jpg"},{"f":"CG-035.jpg"},{"f":"CG-036.jpg"},{"f":"CG-037.jpg"},{"f":"CG-038.jpg"},{"f":"CG-039.jpg"},{"f":"CG-040.jpg"},{"f":"CG-041.jpg"},{"f":"CG-042.jpg"},{"f":"CG-043.jpg"},{"f":"CG-044.jpg"},{"f":"CG-045.jpg"},{"f":"CG-046.jpg"},{"f":"CG-047.jpg"},{"f":"CG-048.jpg"},{"f":"CG-049.jpg"},{"f":"CG-050.jpg"},{"f":"CG-051.jpg"},{"f":"CG-052.jpg"},{"f":"CG-053.jpg"},{"f":"CG-054.jpg"},{"f":"CG-055.jpg"},{"f":"CG-056.jpg"},{"f":"CG-057.jpg"},{"f":"CG-058.jpg"},{"f":"CG-059.jpg"},{"f":"CG-060.jpg"},{"f":"CG-061.jpg"},{"f":"CG-062.jpg"},{"f":"CG-063.jpg"},{"f":"CG-064.jpg"},{"f":"CG-065.jpg"},{"f":"CG-066.jpg"},{"f":"CG-067.jpg"},{"f":"CG-068.jpg"},{"f":"CG-069.jpg"},{"f":"CG-070.jpg"},{"f":"CG-071.jpg"},{"f":"CG-072.jpg"},{"f":"CG-073.jpg"},{"f":"CG-074.jpg"},{"f":"CG-075.jpg"},{"f":"CG-076.jpg"},{"f":"CG-077.jpg"},{"f":"CG-078.jpg"},{"f":"CG-079.jpg"},{"f":"CG-080.jpg"},{"f":"CG-081.jpg"},{"f":"CG-082.jpg"},{"f":"CG-083.jpg"},{"f":"CG-084.jpg"},{"f":"CG-085.jpg"},{"f":"CG-086.jpg"},{"f":"CG-087.jpg"},{"f":"CG-088.jpg"},{"f":"CG-089.jpg"},{"f":"CG-090.jpg"},{"f":"CG-091.jpg"},{"f":"CG-092.jpg"},{"f":"CG-093.jpg"},{"f":"CG-094.jpg"},{"f":"CG-095.jpg"},{"f":"CG-096.jpg"},{"f":"CG-097.jpg"},{"f":"CG-098.jpg"},{"f":"CG-099.jpg"},{"f":"CG-100.jpg"},{"f":"CG-101.jpg"},{"f":"CG-102.jpg"},{"f":"CG-103.jpg"},{"f":"CG-104.jpg"},{"f":"CG-105.jpg"},{"f":"CG-106.jpg"},{"f":"CG-107.jpg"},{"f":"CG-108.jpg"},{"f":"CG-109.jpg"},{"f":"CG-110.jpg"},{"f":"CG-111.jpg"},{"f":"CG-112.jpg"},{"f":"CG-113.jpg"},{"f":"CG-114.jpg"},{"f":"CG-115.jpg"},{"f":"CG-116.jpg"},{"f":"CG-117.jpg"},{"f":"CG-118.jpg"},{"f":"CG-119.jpg"},{"f":"CG-120.jpg"},{"f":"CG-121.jpg"},{"f":"CG-122.jpg"},{"f":"CG-123.jpg"},{"f":"CG-124.jpg"},{"f":"CG-125.jpg"},{"f":"CG-126.jpg"},{"f":"CG-127.jpg"},{"f":"CG-128.jpg"},{"f":"CG-129.jpg"},{"f":"CG-130.jpg"},{"f":"CG-131.jpg"},{"f":"CG-132.jpg"},{"f":"CG-133.jpg"},{"f":"CG-134.jpg"},{"f":"CG-135.jpg"},{"f":"CG-136.jpg"},{"f":"CG-137.jpg"},{"f":"CG-138.jpg"},{"f":"CG-139.jpg"},{"f":"CG-140.jpg"},{"f":"CG-141.jpg"},{"f":"CG-142.jpg"},{"f":"CG-143.jpg"},{"f":"CG-144.jpg"},{"f":"CG-145.jpg"},{"f":"CG-146.jpg"},{"f":"CG-147.jpg"},{"f":"CG-148.jpg"},{"f":"CG-149.jpg"},{"f":"CG-150.jpg"},{"f":"CG-151.jpg"},{"f":"CG-152.jpg"},{"f":"CG-153.jpg"},{"f":"CG-154.jpg"},{"f":"CG-155.jpg"},{"f":"CG-156.jpg"},{"f":"CG-157.jpg"},{"f":"CG-158.jpg"},{"f":"CG-159.jpg"},{"f":"CG-160.jpg"},{"f":"CG-161.jpg"},{"f":"CG-162.jpg"},{"f":"CG-163.jpg"},{"f":"CG-164.jpg"},{"f":"CG-165.jpg"},{"f":"CG-166.jpg"},{"f":"CG-167.jpg"},{"f":"CG-168.jpg"},{"f":"CG-169.jpg"},{"f":"CG-170.jpg"},{"f":"CG-171.jpg"},{"f":"CG-172.jpg"},{"f":"CG-173.jpg"},{"f":"CG-174.jpg"},{"f":"CG-175.jpg"},{"f":"CG-176.jpg"},{"f":"CG-177.jpg"},{"f":"CG-178.jpg"},{"f":"CG-179.jpg"},{"f":"CG-180.jpg"},{"f":"CG-181.jpg"},{"f":"CG-182.jpg"},{"f":"CG-183.jpg"},{"f":"CG-184.jpg"},{"f":"CG-185.jpg"},{"f":"CG-186.jpg"},{"f":"CG-187.jpg"},{"f":"CG-188.jpg"},{"f":"CG-189.jpg"},{"f":"CG-190.jpg"},{"f":"CG-191.jpg"},{"f":"CG-192.jpg"},{"f":"CG-193.jpg"},{"f":"CG-194.jpg"},{"f":"CG-195.jpg"},{"f":"CG-196.jpg"},{"f":"CG-197.jpg"},{"f":"CG-198.jpg"},{"f":"CG-199.jpg"},{"f":"CG-200.jpg"},{"f":"CG-201.jpg"},{"f":"CG-202.jpg"},{"f":"CG-203.jpg"},{"f":"CG-204.jpg"},{"f":"CG-205.jpg"},{"f":"CG-206.jpg"},{"f":"CG-207.jpg"},{"f":"CG-208.jpg"},{"f":"CG-209.jpg"},{"f":"CG-210.jpg"},{"f":"CG-211.jpg"},{"f":"CG-212.jpg"},{"f":"CG-213.jpg"},{"f":"CG-214.jpg"},{"f":"CG-215.jpg"},{"f":"CG-216.jpg"},{"f":"CG-217.jpg"},{"f":"CG-218.jpg"},{"f":"CG-219.jpg"},{"f":"CG-220.jpg"},{"f":"CG-221.mp4","v":1},{"f":"CG-222.jpg"},{"f":"CG-223.jpg"},{"f":"CG-224.jpg"},{"f":"CG-225.jpg"},{"f":"CG-226.jpg"},{"f":"CG-227.jpg"},{"f":"CG-228.mp4","v":1},{"f":"CG-229.jpg"},{"f":"CG-230.jpg"},{"f":"CG-231.jpg"},{"f":"CG-232.jpg"},{"f":"CG-233.jpg"},{"f":"CG-234.jpg"},{"f":"CG-235.jpg"},{"f":"CG-236.jpg"},{"f":"CG-237.jpg"},{"f":"CG-238.jpg"},{"f":"CG-239.jpg"},{"f":"CG-240.jpg"},{"f":"CG-241.jpg"},{"f":"CG-242.jpg"},{"f":"CG-243.jpg"},{"f":"CG-244.jpg"},{"f":"CG-245.jpg"},{"f":"CG-246.jpg"},{"f":"CG-247.jpg"},{"f":"CG-248.jpg"}];
+const THUMB_DIR = "photos/thumbs/";
+const FULL_DIR = "photos/full/";
+const ZIPS = ["photos/Cole-and-Grace-part-1.zip","photos/Cole-and-Grace-part-2.zip"];
+// ==================================================================
+
+const $ = id => document.getElementById(id);
+let items;
+if (PHOTOS.length) {
+  items = PHOTOS.map(p => ({thumb: THUMB_DIR + p.f.replace(/\.mp4$/, ".jpg"), full: FULL_DIR + p.f, name: p.f, video: !!p.v}));
+} else {
+  const tones = ["#e9e2d8","#d8dfe3","#e6dcdc","#dfe4da","#ece6df","#d9d6e0"];
+  items = Array.from({length: 24}, (_, i) => {
+    const c = tones[i % tones.length];
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${i%3?1200:675}"><rect width="100%" height="100%" fill="${c}"/><text x="50%" y="50%" font-family="Georgia" font-size="64" fill="#8a8178" text-anchor="middle" dominant-baseline="middle">${i+1}</text></svg>`;
+    const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    return {thumb: url, full: url, name: `sample-${i+1}.svg`};
+  });
+  $("sample").hidden = false;
+}
+
+const nv = items.filter(p => p.video).length;
+$("sub").textContent = `${items.length - nv} photos` + (nv ? ` · ${nv} videos` : "");
+if (ZIPS.length) {
+  const a = $("all"); a.hidden = false;
+  if (ZIPS.length === 1) { a.href = ZIPS[0]; a.setAttribute("download", ""); }
+  else a.outerHTML = ZIPS.map((z, i) => `<a class="btn" href="${z}" download>Download all · part ${i+1}</a>`).join(" ");
+}
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("grid").innerHTML = items.map((p, i) =>
+  `<button data-i="${i}" aria-label="Open ${p.video ? "video" : "photo"} ${i+1}">${p.video ? '<span class="play">▶</span>' : ""}<img src="${esc(p.thumb)}" alt="Photo ${i+1}" loading="lazy" decoding="async"></button>`).join("");
+$("track").innerHTML = items.map((p, i) =>
+  `<div class="slide">${p.video
+    ? `<video controls playsinline preload="none" poster="${esc(p.thumb)}" src="${esc(p.full)}"></video>`
+    : `<img data-src="${esc(p.full)}" alt="Photo ${i+1}">`}</div>`).join("");
+
+const lb = $("lb"), track = $("track"), slides = track.children;
+let cur = 0;
+const load = i => { const img = slides[i]?.firstElementChild; if (img && img.tagName === "IMG" && !img.src) img.src = img.dataset.src; };
+const pauseAll = () => track.querySelectorAll("video").forEach(v => v.pause());
+const show = i => { if (i !== cur) pauseAll(); cur = i; $("save").textContent = items[i].video ? "Save video" : "Save photo"; $("count").textContent = `${i+1} of ${items.length}`; $("msg").textContent = ""; [i-1,i,i+1].forEach(load); };
+const go = i => { i = Math.max(0, Math.min(items.length-1, i)); slides[i].scrollIntoView({inline:"center", block:"nearest"}); show(i); };
+
+$("grid").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  lb.hidden = false; document.body.style.overflow = "hidden";
+  const i = +b.dataset.i; load(i);
+  requestAnimationFrame(() => { track.scrollLeft = i * track.clientWidth; show(i); });
+});
+const close = () => { pauseAll(); lb.hidden = true; document.body.style.overflow = ""; };
+$("close").onclick = close;
+$("prev").onclick = () => go(cur - 1);
+$("next").onclick = () => go(cur + 1);
+let t;
+track.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(() => { const i = Math.round(track.scrollLeft / track.clientWidth); if (i !== cur) show(i); }, 60); });
+document.addEventListener("keydown", e => {
+  if (lb.hidden) return;
+  if (e.key === "Escape") close();
+  if (e.key === "ArrowRight") go(cur + 1);
+  if (e.key === "ArrowLeft") go(cur - 1);
+});
+
+$("save").onclick = async () => {
+  const p = items[cur], msg = $("msg");
+  msg.textContent = "Preparing…";
+  try {
+    const blob = await (await fetch(p.full)).blob();
+    const file = new File([blob], p.name, {type: blob.type || "image/jpeg"});
+    if (navigator.canShare && navigator.canShare({files: [file]})) {
+      await navigator.share({files: [file]});   // iPhone: choose "Save Image"
+      msg.textContent = "";
+    } else {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = p.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      msg.textContent = "Downloaded";
+    }
+  } catch (err) {
+    msg.textContent = err && err.name === "AbortError" ? "" : "Couldn't save. Press and hold the photo, then tap Save.";
+  }
+};
+}
+</script>
+</body>
+</html>
