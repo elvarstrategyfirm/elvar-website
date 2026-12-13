@@ -115,7 +115,7 @@ if (ZIPS.length) {
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 $("grid").innerHTML = items.map((p, i) =>
-  `<button data-i="${i}" aria-label="Open ${p.video ? "video" : "photo"} ${i+1}">${p.video ? '<span class="play">▶</span>' : ""}<img src="${esc(p.thumb)}" alt="Photo ${i+1}" loading="lazy" decoding="async"></button>`).join("");
+  `<button data-i="${i}" aria-label="Open ${p.video ? "video" : "photo"} ${i+1}">${p.video ? '<span class="play">▶</span>' : ""}<img src="${esc(p.thumb)}" alt="Photo ${i+1}" onerror="this.parentNode.hidden=true" loading="lazy" decoding="async"></button>`).join("");
 $("track").innerHTML = items.map((p, i) =>
   `<div class="slide">${p.video
     ? `<video controls playsinline preload="none" poster="${esc(p.thumb)}" src="${esc(p.full)}"></video>`
