@@ -448,6 +448,8 @@ async function init(){
     PROGRAM = await r.json();
   } catch(e) { PROGRAM = INLINE; }
   if (!PROGRAM){ $("#landing").innerHTML = '<div class="empty" style="margin:60px 0"><h2>Portal is updating</h2><p>Check back in a few minutes.</p></div>'; return; }
+  /* App-only groups (the app recap) are never shown on this page. */
+  PROGRAM.groups = (PROGRAM.groups||[]).filter(g => !g.appOnly);
   addEventListener("hashchange", route);
   route();
 }

@@ -113,8 +113,13 @@
    ],
    "ages": [],
    "time": "7:00–7:25 PM"
+  },
+  {
+   "id": "ne-eagles",
+   "label": "NE Eagles",
+   "appOnly": true
   }
  ],
  "recaps": [],
- "_howToUpdate": "After each session: set sessions[n].video to the unlisted YouTube link (one video for all teams). Add one recap per team to recaps: {team: baseball-10u-12u|baseball-13u-14u|baseball-15u-16u|softball, session, mainFocus, takeaways[], actions[]}. Softball has no ages on purpose so single-age links (#14u) always go to baseball."
+ "_howToUpdate": "After each session: set sessions[n].video to the unlisted YouTube link (one video for all teams). Add one recap per team to recaps: {team: baseball-10u-12u|baseball-13u-14u|baseball-15u-16u|softball, session, mainFocus, takeaways[], actions[]}. Softball has no ages on purpose so single-age links (#14u) always go to baseball. App recap (app only, never shown on the website): once all the age-group recaps for a session are in, also add ONE app recap for that session to recaps: {team: \"ne-eagles\", session, mainFocus (one line: the core idea), takeaways[] (2-4, max 8), actions[] (2-4, max 8), questions[] (2-5, max 5, each 160 characters or fewer)}. Plain text only, no HTML or markdown, simple language a 9-year-old understands. One app recap per session, never one per group, and never change or remove the group recaps. groups[] ends with {id: \"ne-eagles\", appOnly: true}: the app needs it, the page skips it."
 }
