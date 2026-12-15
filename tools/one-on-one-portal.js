@@ -11,6 +11,8 @@
 //   node tools/one-on-one-portal.js set    <INITIALS> <password> <field> <json>  -> sets a profile field (e.g. zoom)
 //   node tools/one-on-one-portal.js repass <INITIALS> <old> <new>             -> changes an athlete's password
 //   node tools/one-on-one-portal.js build  <athletes.json> <passwords.json>   -> rebuilds the whole file from plaintext
+// Profile field logo: public image path (e.g. /assets/img/x.png) shown on the tile and dashboard. Not secret.
+// Session field letter: [paragraphs] shows as a "Note from Coach Mike" card (used for welcome letters).
 // Profile field zoom: {url, passcode} shows a "Join Zoom" button at the top of the dashboard.
 // Session shape: {date:"YYYY-MM-DD", title, mainFocus, actions[], coachNoted[], athleteNoted[], parentNotes[], extras?[{heading, items[]}], tip}
 // Passwords ignore case, spaces and symbols ("EOlson" = "eolson").
@@ -27,7 +29,7 @@ async function seal(a, pw) {
   const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
   const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await key(pw, salt, "encrypt"), new TextEncoder().encode(JSON.stringify(a)));
   const last = (a.sessions || []).map(s => s.date).sort().pop() || null;
-  return { initials: a.initials, team: a.team, last, salt: b64(salt), iv: b64(iv), iter: ITER, data: b64(new Uint8Array(ct)) };
+  return { initials: a.initials, team: a.team, ...(a.logo ? { logo: a.logo } : {}), last, salt: b64(salt), iv: b64(iv), iter: ITER, data: b64(new Uint8Array(ct)) };
 }
 async function open_(e, pw) {
   const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(e.iv) }, await key(pw, unb64(e.salt), "decrypt"), unb64(e.data));

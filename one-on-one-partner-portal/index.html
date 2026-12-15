@@ -45,6 +45,9 @@
   .tile:hover::after{transform:scaleX(1)}
   .tile:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
   .mono{width:78px;height:78px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;font-family:var(--head);font-weight:900;font-size:26px;letter-spacing:.04em;border:2px solid var(--gold);color:var(--gold);background:var(--gold-soft)}
+  .tlogo{height:30px;max-width:110px;object-fit:contain;display:block;margin:-6px auto 8px;background:#fff;border-radius:6px;padding:3px 6px}
+  .letter p{color:#DADADA;line-height:1.7;font-size:15.5px;margin-bottom:12px}
+  .letter p:last-child{margin-bottom:0}
   .tile .team{font-size:13px;color:var(--muted);font-weight:500}
   .tile .lock{font-size:11px;color:var(--dim);margin-top:10px;letter-spacing:.12em;text-transform:uppercase;display:flex;gap:6px;justify-content:center;align-items:center}
 
@@ -225,6 +228,7 @@ function renderTiles(){
   $("#tiles").innerHTML = ACTIVE.map(({a,i}) => `
   <button class="tile" data-i="${i}" aria-label="Open portal ${esc(a.initials)}">
     <div class="mono">${esc(a.initials)}</div>
+    ${a.logo ? `<img class="tlogo" src="${esc(a.logo)}" alt="">` : ""}
     <div class="team">${esc(a.team)}</div>
     <div class="lock"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private</div>
   </button>`).join("");
@@ -335,6 +339,8 @@ function renderDash(){
         <div class="txt ${String(x.mainFocus).length>110?"long":""}">${esc(x.mainFocus)}</div>
       </div>
 
+      ${(x.letter||[]).length ? `<div class="card letter" style="margin-bottom:18px"><h3><span class="ico">&#9993;</span>A Note from Coach Mike</h3>${x.letter.map(t=>`<p>${esc(t)}</p>`).join("")}</div>` : ""}
+
       <div class="grid2">
         <div class="card">
           <h3><span class="ico">&#10003;</span>Your Actions This Week</h3>
@@ -346,6 +352,7 @@ function renderDash(){
           <div class="sig">&mdash; Coach Mike</div>
         </div>
       </div>
+
 
       ${(x.extras||[]).length ? `<div class="grid2 ${x.extras.length===2?"even":""}" style="${x.extras.length===1?"grid-template-columns:1fr":""}">${x.extras.map(e=>`<div class="card"><h3><span class="ico">&#9873;</span>${esc(e.heading)}</h3>${list(e.items)}</div>`).join("")}</div>` : ""}
 
