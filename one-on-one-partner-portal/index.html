@@ -38,7 +38,12 @@
   .hero h1{font-family:var(--head);font-weight:900;font-size:clamp(32px,5.4vw,54px);letter-spacing:.01em;margin:14px 0 14px;line-height:1.05;text-transform:uppercase}
   .hero p{color:var(--muted);font-size:16px;max-width:520px;margin:0 auto;line-height:1.6}
   .rule{width:56px;height:3px;background:var(--gold);margin:26px auto 0;border-radius:2px}
-  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px;padding:28px 0 80px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px;padding:18px 0 56px}
+  .group-head{display:flex;align-items:center;gap:16px;justify-content:center;margin-top:34px;font-family:var(--head);font-weight:900;font-size:clamp(20px,3vw,26px);letter-spacing:.02em}
+  .group-head::before,.group-head::after{content:"";height:1px;width:56px;background:var(--gold)}
+  .group-head .v{color:var(--gold)}
+  .group-head{scroll-margin-top:90px}
+  .group-head small{font-weight:700;font-size:.62em;letter-spacing:.28em;color:var(--white);margin-left:-4px}
   .tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 16px 22px;text-align:center;transition:border-color .2s,transform .2s,background .2s;position:relative;overflow:hidden}
   .tile::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--gold);transform:scaleX(0);transition:transform .25s}
   .tile:hover{border-color:var(--gold-line);transform:translateY(-3px);background:var(--card2)}
@@ -187,7 +192,7 @@ document.querySelectorAll('img[src]').forEach(function(i){i.setAttribute('src',f
       <p>Your private recap portal. Tap your initials and enter your password to see your latest session, your actions for the week and every recap we've built together.</p>
       <div class="rule"></div>
     </div>
-    <div class="tiles" id="tiles"></div>
+    <div id="tiles"></div>
   </section>
 
   <section id="dash" class="dash wrap" aria-live="polite"></section>
@@ -227,19 +232,26 @@ let current = null, athlete = null, viewIdx = 0;
 /* ---------- tiles ---------- */
 /* Hide athletes with no session in the last 6 months (athletes with no sessions yet stay visible) */
 const CUTOFF = (() => { const d = new Date(); d.setMonth(d.getMonth() - 6); return d.toISOString().slice(0,10); })();
-function renderTiles(){
-  const ACTIVE = VAULT.map((a,i) => ({a,i})).filter(({a}) => !a.last || a.last >= CUTOFF);
-  $("#tiles").innerHTML = ACTIVE.map(({a,i}) => `
+const GROUPS = [["athlete","ATHLETE"],["business","BUSINESS"]];
+const tileHTML = ({a,i}) => `
   <button class="tile" data-i="${i}" aria-label="Open portal ${esc(a.initials)}">
     <div class="mono">${esc(a.initials)}</div>
     ${a.logo ? `<img class="tlogo" src="${esc(a.logo)}" alt="">` : ""}
     <div class="team">${esc(a.team)}</div>
     <div class="lock"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private</div>
-  </button>`).join("");
+  </button>`;
+function renderTiles(){
+  const ACTIVE = VAULT.map((a,i) => ({a,i})).filter(({a}) => !a.last || a.last >= CUTOFF);
+  $("#tiles").innerHTML = GROUPS.map(([g,label]) => {
+    const list = ACTIVE.filter(({a}) => (a.group || "athlete") === g);
+    if (!list.length) return "";
+    return `<h2 class="group-head" id="${g}"><span>EL<span class="v">V</span>AR</span><small>${label}</small></h2>
+    <div class="tiles">${list.map(tileHTML).join("")}</div>`;
+  }).join("");
   document.querySelectorAll(".tile").forEach(t => t.onclick = () => openModal(+t.dataset.i));
 }
-fetch("recaps.json", {cache: "no-cache"}).then(r => r.json()).then(d => { VAULT = d.athletes || d; renderTiles(); })
-  .catch(() => { $("#tiles").innerHTML = '<p style="color:var(--muted);text-align:center;grid-column:1/-1">The portal could not load. Please refresh the page.</p>'; });
+fetch("recaps.json", {cache: "no-cache"}).then(r => r.json()).then(d => { VAULT = d.athletes || d; renderTiles(); const h = location.hash && document.getElementById(location.hash.slice(1)); if (h) setTimeout(() => h.scrollIntoView({behavior:"smooth", block:"start"}), 50); })
+  .catch(() => { $("#tiles").innerHTML = '<p style="color:var(--muted);text-align:center;padding:28px 0 80px">The portal could not load. Please refresh the page.</p>'; });
 
 function openModal(i){
   current = VAULT[i];
