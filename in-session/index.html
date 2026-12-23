@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>In-Session | Elvar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0C0C0C;--card:#191919;--card2:#1F1F1F;--line:#2A2A2A;--gold:#C9A84C;--soft:rgba(201,168,76,.12);--gline:rgba(201,168,76,.35);--white:#F2F2F2;--body:#DADADA;--muted:#A3A3A3;--err:#E0786B;--head:'Montserrat',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--black);color-scheme:dark}
+body{background:var(--black);color:var(--white);font:16px/1.5 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.bar{position:sticky;top:0;z-index:5;background:var(--black);border-bottom:1px solid var(--line);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;gap:12px}
+.bar img{height:23px;display:block}
+.bar div{display:flex;align-items:center;gap:10px}
+.ghost{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--muted)}
+.ghost:hover{color:var(--white);border-color:var(--muted)}
+/* unlock */
+#gate{max-width:380px;margin:0 auto;padding:16vh 24px 40px;text-align:center}
+#gate h1{font:900 30px/1.1 var(--head);margin-bottom:10px}
+#gate p{color:var(--muted);margin-bottom:24px}
+#gate input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--white);font-size:17px}
+#gate input:focus{border-color:var(--gold);outline:none}
+.gold{display:block;width:100%;margin-top:12px;background:var(--gold);color:var(--black);font:800 15px var(--head);border-radius:999px;padding:14px;text-align:center}
+.gold:hover{filter:brightness(1.08)}
+#msg{color:var(--err);min-height:24px;margin-top:12px;font-size:14px}
+/* layout */
+#app{display:grid;grid-template-columns:264px minmax(0,1fr);max-width:1440px;margin:0 auto}
+.rail{position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto;border-right:1px solid var(--line);padding:20px 14px}
+.rail h2{font:800 13px var(--head);color:var(--gold);padding:0 12px;margin:20px 0 6px}
+.rail h2:first-child{margin-top:0}
+.who{display:block;width:100%;padding:10px 12px;border-radius:12px}
+.who:hover{background:var(--card)}
+.who.on{background:var(--soft)}
+.who b{display:block;font:700 15px/1.35 var(--head)}
+.who.on b{color:var(--gold)}
+.who span{font-size:13px;color:var(--muted)}
+main{padding:28px 32px 80px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap;margin-bottom:20px}
+.top h1{font:900 34px/1.1 var(--head)}
+.top p{color:var(--muted);margin-top:4px}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tab{padding:9px 20px;border-radius:999px;border:1px solid var(--line);font:800 14px var(--head);color:var(--muted)}
+.tab.on{background:var(--gold);border-color:var(--gold);color:var(--black)}
+.flag{background:var(--soft);border:1px solid var(--gline);border-radius:12px;padding:12px 16px;margin-bottom:18px;font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin-bottom:18px;align-items:start}
+.two.even{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h2,.sec{font:800 17px/1.3 var(--head);color:var(--gold);margin-bottom:14px}
+.card h3{font:700 14px var(--head);color:var(--white);margin:18px 0 8px}
+.lead{font:700 18px/1.4 var(--head)}
+.qs{list-style:none;display:grid;gap:8px}
+.q{display:flex;gap:14px;width:100%;padding:13px 14px;border-radius:12px;background:var(--black);border:1px solid var(--line);font-size:17px;line-height:1.45;font-weight:500}
+.q:hover{border-color:var(--gline)}
+.q i{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font:800 13px var(--head);color:var(--black);margin-top:1px}
+.q[aria-pressed=true]{color:var(--muted)}
+.q[aria-pressed=true] i{background:var(--gold)}
+.q[aria-pressed=true] i::after{content:"\2713"}
+.hint{font-size:13px;color:var(--muted);margin-top:12px}
+ul.b,ol.n{padding-left:20px;display:grid;gap:8px;color:var(--body);font-size:15px}
+ul.b li::marker,ol.n li::marker{color:var(--gold);font-weight:700}
+.card p{color:var(--body)}
+.card p.lead{color:var(--white)}
+details summary{cursor:pointer;color:var(--gold);font-weight:600;font-size:14px;padding:6px 0}
+.sec{font-size:22px;color:var(--white);margin:34px 0 14px}
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.pr .card{display:flex;flex-direction:column}
+.pr .card h2{margin-bottom:8px}
+.say{font:700 16px/1.45 var(--head);color:var(--white)!important}
+.pr details{margin-top:auto;padding-top:14px}
+.ref{border-top:1px solid var(--line);padding:12px 0;font-size:14px;color:var(--body)}
+.ref a{color:var(--gold);display:inline-block;margin-top:4px;overflow-wrap:anywhere}
+.ref small{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.h{border-bottom:1px solid var(--line)}
+.h>summary{display:flex;gap:16px;color:var(--white);padding:13px 4px;font-weight:500;font-size:15px;list-style:none}
+.h>summary::-webkit-details-marker{display:none}
+.h>summary:hover{color:var(--gold)}
+.h time{flex:none;width:104px;white-space:nowrap;color:var(--muted)}
+.h>div{padding:0 4px 20px}
+.h h3{font:700 14px var(--head);margin:14px 0 6px}
+.h p{color:var(--body);font-size:15px;margin-bottom:8px}
+#back{display:none}
+@media(max-width:1080px){.two,.two.even{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+ #app{display:block}.bar{padding:0 16px}
+ .rail{position:static;height:auto;border:0;padding:16px 8px 40px}
+ .who{padding:14px 12px;border-bottom:1px solid var(--line);border-radius:0}.who b{font-size:17px}
+ main{padding:20px 16px 60px}
+ body.client .rail,body:not(.client) main{display:none}
+ body.client #back{display:block}
+ .top h1{font-size:28px}.card{padding:18px 16px}.q{padding:12px;font-size:16px}.h time{width:104px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<header class="bar"><img src="/assets/img/elvar-wordmark.png" alt="ELVAR"><div><button class="ghost" id="back" type="button">All clients</button><button class="ghost" id="lock" type="button" hidden>Lock</button></div></header>
+<form id="gate">
+  <h1>In-Session Portal</h1><p>Enter your password to open your clients.</p>
+  <input id="pw" type="password" autocomplete="current-password" aria-label="Password" placeholder="Password" autocapitalize="none" spellcheck="false">
+  <button class="gold" id="go">Open</button><div id="msg" role="alert"></div>
+</form>
+<div id="app" hidden><nav class="rail" aria-label="Clients"></nav><main tabindex="-1"></main></div>
+<script>
+const $=s=>document.querySelector(s),S=crypto.subtle,RSA={name:"RSA-OAEP",hash:"SHA-256"};
+const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const D=(d,y)=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",...(y?{year:"numeric"}:{})});
+const ago=d=>{const n=Math.round((Date.now()-new Date(d+"T12:00:00"))/864e5);return n<1?"today":n===1?"yesterday":n<14?n+" days ago":n<60?Math.round(n/7)+" weeks ago":Math.round(n/30.4)+" months ago"};
+const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join("");
+const isNew=c=>c.sessions.length===1&&(c.sessions[0].letter||[]).length>0;
+let groups=[],cur=null,mem=0,asked={};
+const CUT=(()=>{const d=new Date();d.setMonth(d.getMonth()-6);return d.toISOString().slice(0,10)})();
+
+async function unlock(pw){
+  const r=await fetch("vault.json",{cache:"no-cache"}); if(!r.ok)throw new Error("load");
+  const v=await r.json(),L=v.lock;
+  const base=await S.importKey("raw",new TextEncoder().encode(pw.trim()),"PBKDF2",false,["deriveKey"]);
+  const k=await S.deriveKey({name:"PBKDF2",salt:un(L.salt),iterations:L.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const priv=await S.importKey("pkcs8",await S.decrypt({name:"AES-GCM",iv:un(L.iv)},k,un(L.key)),RSA,false,["decrypt"]);
+  return Promise.all(Object.values(v.entries).map(async e=>{
+    const ek=await S.importKey("raw",await S.decrypt(RSA,priv,un(e.k)),"AES-GCM",false,["decrypt"]);
+    return JSON.parse(new TextDecoder().decode(await S.decrypt({name:"AES-GCM",iv:un(e.iv)},ek,un(e.data))));
+  }));
+}
+$("#gate").onsubmit=async e=>{
+  e.preventDefault(); const pw=$("#pw").value; if(!pw.trim())return;
+  $("#go").textContent="Opening…";$("#go").disabled=true;$("#msg").textContent="";
+  try{build(await unlock(pw));$("#pw").value="";$("#gate").hidden=true;$("#app").hidden=false;$("#lock").hidden=false;
+    if(innerWidth>760)show(0);}
+  catch(x){$("#msg").textContent=x.name==="OperationError"?"That password didn't match. Try again.":"The portal couldn't load. Check your connection and try again."}
+  $("#go").textContent="Open";$("#go").disabled=false;
+};
+$("#lock").onclick=()=>location.reload();
+$("#back").onclick=()=>{document.body.classList.remove("client");scrollTo(0,0)};
+
+function build(list){
+  const m={};list.forEach(c=>(m[c.family||c.ini]=m[c.family||c.ini]||[]).push(c));
+  groups=Object.values(m).map(p=>{
+    if(p.length>1){const o=p[0].family.split("+");p.sort((a,b)=>o.indexOf(a.ini)-o.indexOf(b.ini))}
+    const last=p.map(c=>c.sessions[0]?.date||"").sort().pop();
+    return{p,last,name:p.length>1?p.map(c=>c.first).join(" & "):p[0].name,sec:last&&last<CUT?"Quiet for 6+ months":p[0].group==="business"?"Business":"Athletes"}
+  }).sort((a,b)=>b.last.localeCompare(a.last));
+  $(".rail").innerHTML=["Athletes","Business","Quiet for 6+ months"].map(s=>{
+    const g=groups.map((x,i)=>[x,i]).filter(([x])=>x.sec===s);
+    return g.length?`<h2>${s}</h2>`+g.map(([x,i])=>`<button class="who" type="button" data-i="${i}"><b>${esc(x.name)}</b><span>${!x.last?"No sessions yet":x.p.every(isNew)?"First session coming up":"Last session "+ago(x.last)}</span></button>`).join(""):""}).join("");
+  document.querySelectorAll(".who").forEach(b=>b.onclick=()=>show(+b.dataset.i));
+}
+function show(i,m=0){
+  cur=i;mem=m;const g=groups[i],c=g.p[m],p=c.prep,s=c.sessions[0],welcome=isNew(c);
+  document.querySelectorAll(".who").forEach(b=>{const on=+b.dataset.i===i;b.classList.toggle("on",on);on?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current")});
+  const done=asked[c.ini]=asked[c.ini]||{};
+  const noted=s?.athleteNoted||[],mine=s?.coachNoted||[];
+  $("main").innerHTML=`
+  ${g.p.length>1?`<div class="tabs">${g.p.map((x,k)=>`<button type="button" class="tab ${k===m?"on":""}" aria-pressed="${k===m}" data-m="${k}">${esc(x.first)}</button>`).join("")}</div>`:""}
+  <div class="top"><div><h1>${esc(c.name)}</h1><p>${esc(c.team)}${s?` &middot; ${welcome?"Welcomed":"Last session"} ${esc(D(s.date,1))}, ${ago(s.date)}`:""}</p></div></div>
+  ${s&&p.from!==s.date?`<div class="flag">This prep was built from ${p.from?esc(D(p.from)):"before"}, not the latest session.</div>`:""}
+  ${p.note?`<div class="flag"><b>Keep in mind:</b> ${esc(p.note)}</div>`:""}
+  <div class="two">
+    <section class="card"><h2>${welcome?"First-session questions":"Questions to ask"}</h2>
+      <ul class="qs">${p.questions.map((q,k)=>`<li><button type="button" class="q" data-q="${k}" aria-pressed="${!!done[k]}"><i></i><span>${esc(q)}</span></button></li>`).join("")}</ul>
+      <p class="hint">Tap a question once you've asked it. Marks clear when you lock or refresh.</p></section>
+    <section class="card"><h2>${welcome?"Where things stand":"Last session"}</h2><p class="lead">${esc(p.topic)}</p>
+      ${s?`<h3>${welcome?"What the welcome letter asked for":"What "+esc(c.first)+" committed to"}</h3><ul class="b">${li(s.actions)}</ul>
+      ${noted.length?`<h3>What ${esc(c.first)} noted</h3><ul class="b">${li(noted.slice(0,4))}</ul>${noted.length>4?`<details><summary>${noted.length-4} more</summary><ul class="b">${li(noted.slice(4))}</ul></details>`:""}`:""}
+      ${mine.length?`<details><summary>What you noted</summary><ul class="b">${li(mine)}</ul></details>`:""}`:""}</section>
+  </div>
+  <div class="two even">
+    <section class="card"><h2>Picking up from last time</h2><p>${esc(p.bridge)}</p><h3>${welcome?"What to listen for":"Themes that keep coming up"}</h3><ul class="b">${li(p.themes)}</ul></section>
+    <section class="card"><h2>Work on today</h2><p class="lead">${esc(p.focus)}</p><h3>How to run it</h3><ol class="n">${li(p.steps)}</ol><h3>Where to take it next</h3><p>${esc(p.progress)}</p></section>
+  </div>
+  <h2 class="sec">Principles to bring in</h2>
+  <div class="pr">${p.principles.map(x=>`<section class="card"><h2>${esc(x.name)}</h2><p>${esc(x.definition)}</p><h3>Why it fits ${esc(c.first)}</h3><p>${esc(x.applies)}</p><h3>Say it like this</h3><p class="say">${esc(x.say)}</p>
+    <details><summary>Research (${x.refs.length})</summary>${x.refs.map(r=>`<div class="ref">${esc(r.found)}<small>${esc(r.cite)}</small><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Open the source</a></div>`).join("")}</details></section>`).join("")}</div>
+  <h2 class="sec">Session history</h2>
+  <div>${c.sessions.map(y=>`<details class="h"><summary><time datetime="${esc(y.date)}">${esc(D(y.date,1))}</time><span>${esc(y.title||y.mainFocus)}</span></summary><div><p>${esc(y.mainFocus)}</p>
+    ${(y.letter||[]).length?`<h3>Welcome letter</h3>${y.letter.map(t=>`<p>${esc(t)}</p>`).join("")}`:""}
+    ${[["Actions",y.actions],...(y.extras||[]).map(e=>[e.heading,e.items]),["What you noted",y.coachNoted],["What "+c.first+" noted",y.athleteNoted],["For parents",y.parentNotes]].filter(([,a])=>(a||[]).length).map(([t,a])=>`<h3>${esc(t)}</h3><ul class="b">${li(a)}</ul>`).join("")}</div></details>`).join("")}</div>`;
+  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>show(cur,+b.dataset.m));
+  document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const k=b.dataset.q;done[k]=!done[k];b.setAttribute("aria-pressed",done[k])});
+  document.body.classList.add("client");scrollTo(0,0);
+}
+</script>
+</body>
+</html>

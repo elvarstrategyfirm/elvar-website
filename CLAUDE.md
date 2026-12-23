@@ -15,6 +15,7 @@ Static site hosted on GitHub Pages. Every push to `main` goes live in about a mi
 ## Who owns what (chats in the "Elvar Website" Claude project)
 - Website chat: page design, new pages, redirects
 - One-on-One portal chat: `/one-on-one-partner-portal`
+- One-on-One portal chat also owns `/in-session`: Mike's coach-only page. Hidden (noindex, not linked; keep it out of `robots.txt`). All content is encrypted in `vault.json`; edit it only with `tools/in-session-portal.js`, and never commit client names or prep in plain text.
 - Team portal chat: `/team-portal`
 - Evo Academy chat: `/evo-academy` (weekly transcript + YouTube link → `sessions.json`)
 - NE Eagles chat: `/ne-eagles` (weekly YouTube link + recaps → `sessions.json`)
