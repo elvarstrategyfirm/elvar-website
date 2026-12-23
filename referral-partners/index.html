@@ -144,10 +144,14 @@
   .consult{padding:90px 0}
   .about{max-width:620px;margin:44px auto 0!important;padding-top:28px;border-top:1px solid var(--line);font-size:14px}
   .team{margin-top:30px!important;font-size:16px}
+  .about img{width:132px;height:132px;border-radius:50%;border:2px solid var(--gold);margin:0 auto}
+  .about p{margin-top:18px;font-size:14px}
   .team b,.about b{color:var(--white)}
   @media (max-width:860px){
     .hero{padding:104px 0 48px}
-    .hero-photo{display:none}
+    .hero-grid{gap:32px}
+    .hero-photo{aspect-ratio:1/1;max-width:460px}
+    .hero-photo img{object-position:center 12%}
     section{padding:52px 0}
     .steps,.inc{grid-template-columns:1fr;gap:12px;margin-top:28px}
     .step,.inc .card{display:grid;grid-template-columns:48px 1fr;column-gap:16px;align-items:center;padding:18px}
@@ -192,7 +196,7 @@ document.querySelectorAll('style').forEach(function(s){s.textContent=s.textConte
       <p class="lead">Give your athletes one-on-one mindset coaching. Earn a bonus for every family that joins.</p>
       <div class="hero-ctas"><a class="btn btn-hero" href="https://elvarstrategyfirm.as.me/schedule/523525b2" target="_blank" rel="noopener">Book a quick call with Mike &rarr;</a></div>
     </div>
-    <div class="hero-photo"><img src="/assets/img/team-hero.jpg" alt="Mike leading a mindset session" style="object-position:55% center"></div>
+    <div class="hero-photo"><img src="/assets/img/mike-coaching.jpg" alt="Mike Chaves Jr. talking with athletes on a field" width="980" height="1224"></div>
   </div>
 </header>
 
@@ -202,7 +206,7 @@ document.querySelectorAll('style').forEach(function(s){s.textContent=s.textConte
     <div class="steps">
       <div class="step reveal"><div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 15.500c3.500-1 6 1 6 4.500"/></svg></div><div><div class="n">01</div><h3>We partner up</h3><p>You become an official Elvar Referral Partner, and we feature each other on our websites and Instagram.</p></div></div>
       <div class="step reveal"><div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.500.500l3-3a5 5 0 0 0-7-7l-1.500 1.500"/><path d="M14 11a5 5 0 0 0-7.500-.500l-3 3a5 5 0 0 0 7 7l1.500-1.500"/></svg></div><div><div class="n">02</div><h3>Your families sign up</h3><p>Athletes book one-on-one mindset coaching with Mike using your partner link.</p></div></div>
-      <div class="step reveal"><div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 6H9.500a3.500 3.500 0 0 0 0 7h5a3.500 3.500 0 0 1 0 7H6"/></svg></div><div><div class="n">03</div><h3>You get paid</h3><p>Your organization earns <b class="gold">$40</b> for every athlete who completes their first month.</p></div></div>
+      <div class="step reveal"><div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 6H9.500a3.500 3.500 0 0 0 0 7h5a3.500 3.500 0 0 1 0 7H6"/></svg></div><div><div class="n">03</div><h3>You get paid</h3><p>Your organization earns <b class="gold">$40</b> for every athlete who signs up and pays for their first month.</p></div></div>
     </div>
   </div>
 </section>
@@ -240,7 +244,7 @@ document.querySelectorAll('style').forEach(function(s){s.textContent=s.textConte
     <div class="faq reveal">
       <div class="q"><h3>Does it cost our org anything?</h3><p>No.</p></div>
       <div class="q"><h3>How do you track sign-ups?</h3><p>Each partner gets its own sign-up link.</p></div>
-      <div class="q"><h3>When is the bonus paid?</h3><p>After each athlete's first month is paid.</p></div>
+      <div class="q"><h3>When is the bonus paid?</h3><p>On the 1st of every month, for the month before. If an athlete signs up and pays for their first month in March, you get paid for them on April 1.</p></div>
     </div>
   </div>
 </section>
@@ -252,7 +256,10 @@ document.querySelectorAll('style').forEach(function(s){s.textContent=s.textConte
     <a class="btn" href="https://elvarstrategyfirm.as.me/schedule/523525b2" target="_blank" rel="noopener">Book a quick call with Mike &rarr;</a>
     <span class="free">Free. Scheduling opens in a new tab.</span>
     <p class="team"><b>Want Mike to work with your whole team?</b> Ask about team partnerships on the call.</p>
-    <p class="about"><b>About Mike:</b> Mike Chaves Jr., M.S. in Psychology (performance and I-O), former collegiate catcher, founder of Elvar Strategy Firm.</p>
+    <div class="about">
+      <img src="/assets/img/mike-portrait.jpg" alt="Mike Chaves Jr." width="300" height="300" loading="lazy">
+      <p><b>About Mike:</b> Mike Chaves Jr., M.S. in Psychology (performance and I-O), former collegiate catcher, founder of Elvar Strategy Firm.</p>
+    </div>
   </div>
 </section>
 
