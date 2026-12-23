@@ -9,6 +9,7 @@
 //   node tools/one-on-one-portal.js add    <INITIALS> <password> <session.json>  -> adds/replaces a session (matched by date)
 //   node tools/one-on-one-portal.js new    <athlete.json> <password>          -> adds a new athlete tile
 //   node tools/one-on-one-portal.js set    <INITIALS> <password> <field> <json>  -> sets a profile field (e.g. zoom)
+//   node tools/one-on-one-portal.js family <INI1> <INI2> <password> <TILE> -> merges athletes into one tabbed family tile
 //   node tools/one-on-one-portal.js repass <INITIALS> <old> <new>             -> changes an athlete's password
 //   node tools/one-on-one-portal.js build  <athletes.json> <passwords.json>   -> rebuilds the whole file from plaintext
 // Tile field group: "athlete" (default) or "business" — public, sorts the tile under ELVAR ATHLETE or ELVAR BUSINESS. Edit recaps.json directly; add/set/repass keep it.
@@ -29,8 +30,8 @@ async function key(pw, salt, use) {
 async function seal(a, pw) {
   const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
   const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await key(pw, salt, "encrypt"), new TextEncoder().encode(JSON.stringify(a)));
-  const last = (a.sessions || []).map(s => s.date).sort().pop() || null;
-  return { initials: a.initials, team: a.team, ...(a.logo ? { logo: a.logo } : {}), last, salt: b64(salt), iv: b64(iv), iter: ITER, data: b64(new Uint8Array(ct)) };
+  const last = (a.members ? a.members.flatMap(m => m.sessions || []) : (a.sessions || [])).map(s => s.date).sort().pop() || null;
+  return { initials: a.initials, team: a.team, ...(a.logo ? { logo: a.logo } : {}), ...(a.members ? { members: a.members.map(m => m.initials) } : {}), last, salt: b64(salt), iv: b64(iv), iter: ITER, data: b64(new Uint8Array(ct)) };
 }
 async function open_(e, pw) {
   const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(e.iv) }, await key(pw, unb64(e.salt), "decrypt"), unb64(e.data));
@@ -39,18 +40,28 @@ async function open_(e, pw) {
 const load = () => JSON.parse(fs.readFileSync(FILE, "utf8"));
 const save = d => { d.updated = new Date().toISOString().slice(0, 10); fs.writeFileSync(FILE, JSON.stringify(d, null, 1) + "\n"); };
 const keep = (old, nu) => (old && old.group ? { ...nu, group: old.group } : nu); // public tile group (athlete/business) survives re-encryption
-const find = (d, ini) => { const i = d.athletes.findIndex(a => a.initials.toUpperCase() === ini.toUpperCase()); if (i < 0) throw new Error("No tile with initials " + ini); return i; };
+const find = (d, ini) => { const u = ini.toUpperCase(); const i = d.athletes.findIndex(a => a.initials.toUpperCase() === u || (a.members || []).some(m => m.toUpperCase() === u)); if (i < 0) throw new Error("No tile with initials " + ini); return i; };
+// Family tiles: one tile (one password) holding several athletes as tabs. Member initials still work with read/add/set.
+const target = (obj, ini) => obj.members ? (obj.members.find(m => m.initials.toUpperCase() === ini.toUpperCase()) || obj) : obj;
 (async () => {
   const [cmd, ...a] = process.argv.slice(2);
-  if (cmd === "read") { const d = load(); console.log(JSON.stringify(await open_(d.athletes[find(d, a[0])], a[1]), null, 1)); }
+  if (cmd === "read") { const d = load(); console.log(JSON.stringify(target(await open_(d.athletes[find(d, a[0])], a[1]), a[0]), null, 1)); }
   else if (cmd === "add") {
-    const d = load(), i = find(d, a[0]), ath = await open_(d.athletes[i], a[1]);
+    const d = load(), i = find(d, a[0]), obj = await open_(d.athletes[i], a[1]), ath = target(obj, a[0]);
+    if (ath.members) throw new Error("Use a member's initials (" + ath.members.map(m => m.initials).join(", ") + ") to add a session");
     const s = JSON.parse(fs.readFileSync(a[2], "utf8")); const list = Array.isArray(s) ? s : [s];
     for (const x of list) { if (!/^\d{4}-\d{2}-\d{2}$/.test(x.date)) throw new Error("Bad date " + x.date); ath.sessions = ath.sessions.filter(y => y.date !== x.date).concat(x); }
-    d.athletes[i] = keep(d.athletes[i], await seal(ath, a[1])); save(d); console.log(`${ath.name}: ${ath.sessions.length} sessions`);
+    d.athletes[i] = keep(d.athletes[i], await seal(obj, a[1])); save(d); console.log(`${ath.name}: ${ath.sessions.length} sessions`);
   }
   else if (cmd === "new") { const d = load(), ath = JSON.parse(fs.readFileSync(a[0], "utf8")); ath.sessions = ath.sessions || []; d.athletes.push({ ...(await seal(ath, a[1])), ...(ath.group ? { group: ath.group } : {}) }); save(d); console.log("Added " + ath.name); }
-  else if (cmd === "set") { const d = load(), i = find(d, a[0]), ath = await open_(d.athletes[i], a[1]); ath[a[2]] = JSON.parse(a[3]); d.athletes[i] = keep(d.athletes[i], await seal(ath, a[1])); save(d); console.log(`Set ${a[2]} for ${ath.name}`); }
+  else if (cmd === "set") { const d = load(), i = find(d, a[0]), obj = await open_(d.athletes[i], a[1]), ath = target(obj, a[0]); ath[a[2]] = JSON.parse(a[3]); d.athletes[i] = keep(d.athletes[i], await seal(obj, a[1])); save(d); console.log(`Set ${a[2]} for ${ath.name}`); }
+  else if (cmd === "family") { // family <INI1> <INI2> ... <password> <tileInitials> : merge athletes sharing a password into one tabbed tile
+    const pw = a[a.length - 2], tile = a[a.length - 1], inis = a.slice(0, -2), d = load();
+    const idx = inis.map(x => find(d, x)), mem = []; for (const i of idx) mem.push(await open_(d.athletes[i], pw));
+    const fam = { id: mem.map(m => m.id).join("+"), initials: tile, family: true, name: mem.map(m => m.first).join(" & "), first: mem.map(m => m.first).join(" & "), team: mem[0].team, zoom: mem[0].zoom, members: mem.map(m => { const { zoom, ...r } = m; return r; }) };
+    const ent = keep(d.athletes[idx[0]], await seal(fam, pw)); const pos = Math.min(...idx);
+    d.athletes = d.athletes.filter((_, j) => !idx.includes(j)); d.athletes.splice(pos, 0, ent); save(d); console.log("Family tile " + tile + ": " + fam.name);
+  }
   else if (cmd === "repass") { const d = load(), i = find(d, a[0]); d.athletes[i] = keep(d.athletes[i], await seal(await open_(d.athletes[i], a[1]), a[2])); save(d); console.log("Password changed for " + a[0]); }
   else if (cmd === "build") {
     const ath = JSON.parse(fs.readFileSync(a[0], "utf8")), pws = JSON.parse(fs.readFileSync(a[1], "utf8"));

@@ -142,6 +142,14 @@
   .cta p{color:var(--muted);font-size:15px;margin-top:6px;max-width:460px;line-height:1.5}
 
   .empty{background:var(--card);border:1px dashed var(--gold-line);border-radius:20px;padding:56px 24px;text-align:center}
+  .duo{display:flex;justify-content:center;margin:0 auto 16px}
+  .duo .mono{margin:0;width:66px;height:66px;font-size:21px;background:#1d1a12}
+  .duo .mono+.mono{margin-left:-14px}
+  .mono.small{font-size:15px}
+  .ftabs{display:flex;gap:10px;margin:-8px 0 26px;flex-wrap:wrap}
+  .ftab{font-family:var(--head);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:11px 22px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--card)}
+  .ftab:hover{color:var(--white);border-color:var(--dim)}
+  .ftab.on{background:var(--gold);color:#0C0C0C;border-color:var(--gold)}
   .empty .mono{margin-bottom:18px}
   .empty h2{font-family:var(--head);font-weight:800;font-size:22px;margin-bottom:8px}
   .empty p{color:var(--muted);max-width:420px;margin:0 auto;line-height:1.6}
@@ -227,7 +235,7 @@ const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const norm = p => p.toUpperCase().replace(/[^A-Z0-9]/g, "");
 const fmtDate = d => { try { return new Date(d + "T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}); } catch(e){ return d; } };
 
-let current = null, athlete = null, viewIdx = 0;
+let current = null, athlete = null, viewIdx = 0, family = null;
 
 /* ---------- tiles ---------- */
 /* Hide athletes with no session in the last 6 months (athletes with no sessions yet stay visible) */
@@ -235,7 +243,7 @@ const CUTOFF = (() => { const d = new Date(); d.setMonth(d.getMonth() - 6); retu
 const GROUPS = [["athlete","ATHLETE"],["business","BUSINESS"]];
 const tileHTML = ({a,i}) => `
   <button class="tile" data-i="${i}" aria-label="Open portal ${esc(a.initials)}">
-    <div class="mono">${esc(a.initials)}</div>
+    ${a.members ? `<div class="duo">${a.members.map(m=>`<div class="mono">${esc(m)}</div>`).join("")}</div>` : `<div class="mono">${esc(a.initials)}</div>`}
     ${a.logo ? `<img class="tlogo" src="${esc(a.logo)}" alt="">` : ""}
     <div class="team">${esc(a.team)}</div>
     <div class="lock"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private</div>
@@ -255,7 +263,8 @@ fetch("recaps.json", {cache: "no-cache"}).then(r => r.json()).then(d => { VAULT 
 
 function openModal(i){
   current = VAULT[i];
-  $("#mMono").textContent = current.initials;
+  $("#mMono").textContent = current.members ? current.members.join(" + ") : current.initials;
+  $("#mMono").classList.toggle("small", !!current.members);
   $("#mTeam").textContent = current.team;
   $("#pw").value = ""; $("#msg").textContent = "";
   $("#scrim").classList.add("open");
@@ -290,7 +299,7 @@ $("#modal").addEventListener("submit", async e => {
 
 /* ---------- dashboard ---------- */
 function lock(){
-  athlete = null;
+  athlete = null; family = null;
   $("#dash").classList.remove("open"); $("#dash").innerHTML = "";
   $("#landing").style.display = ""; $("#lockBtn").style.display = "none";
   window.scrollTo(0,0);
@@ -301,8 +310,10 @@ $("#home").onclick = e => { if (athlete) { e.preventDefault(); lock(); } };
 function fmtItem(x){ const m=String(x).match(/^([^:]{2,40}):\s+(.*)$/s); return m ? `<b class="lbl">${esc(m[1])}</b> ${esc(m[2])}` : esc(x); }
 function list(items){ return `<ul class="bullets">${(items||[]).map(x=>`<li>${fmtItem(x)}</li>`).join("")}</ul>`; }
 
-function showDash(){
+function showDash(m){
   $("#landing").style.display = "none"; $("#lockBtn").style.display = "";
+  if (athlete.members) { family = athlete; }
+  if (family) { const k = m || 0; athlete = { zoom: family.zoom, ...family.members[k] }; athlete._k = k; }
   const s = (athlete.sessions||[]).slice().sort((a,b)=> (b.date||"").localeCompare(a.date||""));
   athlete._sorted = s; viewIdx = 0;
   renderDash();
@@ -313,7 +324,7 @@ function showDash(){
 function renderDash(){
   const a = athlete, s = a._sorted;
   const last = s[0];
-  let html = `
+  let html = (family ? `<div class="ftabs" role="tablist">${family.members.map((m,k)=>`<button type="button" class="ftab ${k===a._k?"on":""}" role="tab" data-m="${k}">${esc(m.first)}</button>`).join("")}</div>` : "") + `
     <div class="welcome">
       <div class="wl">
       ${a.brandLogo ? `<div class="blogo"><img src="${esc(a.brandLogo)}" alt="${esc(a.team)}"></div>` : ""}
@@ -412,6 +423,7 @@ function renderDash(){
     </div>`;
 
   $("#dash").innerHTML = html;
+  $("#dash").querySelectorAll("[data-m]").forEach(b => b.onclick = () => { showDash(+b.dataset.m); });
   $("#dash").querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
     viewIdx = +b.dataset.go; renderDash();
     $("#dash").scrollIntoView({behavior:"smooth"});
